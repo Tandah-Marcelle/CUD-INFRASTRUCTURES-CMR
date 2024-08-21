@@ -1,0 +1,9 @@
+{
+"type": "FeatureCollection",
+"name": "arts_centre",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "osm_id": "294261722", "code": 2014, "fclass": "arts_centre", "name": "Doual'art" }, "geometry": { "type": "MultiPolygon", "coordinates": [ [ [ [ 9.6868481, 4.0438939 ], [ 9.6869795, 4.0438912 ], [ 9.6869795, 4.0436531 ], [ 9.6868507, 4.0436531 ], [ 9.6868481, 4.0438939 ] ] ] ] } },
+{ "type": "Feature", "properties": { "osm_id": "1244876522", "code": 2014, "fclass": "arts_centre", "name": "Palais de la Culture Sawa" }, "geometry": { "type": "MultiPolygon", "coordinates": [ [ [ [ 9.6907394, 4.0442967 ], [ 9.6907421, 4.0451607 ], [ 9.6912362, 4.0452033 ], [ 9.6912341, 4.0450424 ], [ 9.6912329, 4.0449552 ], [ 9.6912325, 4.0446309 ], [ 9.6912492, 4.04463 ], [ 9.6912482, 4.0443185 ], [ 9.6907394, 4.0442967 ] ] ] ] } }
+]
+}

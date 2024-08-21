@@ -4,9 +4,10 @@ var config = {
 
 	"title": "CUD Infrastructure Map",
 	"start": {
-		// "maxZoom": 16,
-		//"center": [38.203,-99.799],
-		"center": [4.05,9.7],
+		"maxZoom": 16,
+		// "center": [38.203,-99.799],
+		// "center": [4.05,9.7],
+		"center":[4.0358996,9.6594035],
 		"zoom": 4,
 		"attributionControl": true,
 		"zoomControl": false
@@ -28,13 +29,18 @@ var config = {
 			//"suffix": "Australia", // optional keyword to append to every search
 			//"key": "AIzaS....sbW_E", // when using the Google geocoder, include your Google Maps API key (https://developers.google.com/maps/documentation/geocoding/start#get-a-key)
 		},
+		
 		"TOC": {
 			//https://leafletjs.com/reference-1.0.2.html#control-layers-option
-			"collapsed": false,
+			"collapsed": true,
 			"uncategorisedLabel": "Layers",
 			"position": "topright",
-			"toggleAll": true
+			"toggleAll": true,
+	
 		},
+
+
+
 		"history": {
 			"position": "bottomleft"
 		},
@@ -71,18 +77,84 @@ var config = {
 	// },
 	"tocCategories": [
 		{
-			"name": "GeoJSON layers",
-			"layers": ["theatres", "museums"]
+			"name": "INFRASTRUCTURES MEDICALES",
+			"collapsed": false,
+			"layers": ["etablissementSanitaire","sante","pharmacy","clinic"]
 		},
+
 		{
-			"name": "ArcGIS Layers",
-			"layers" : ["cities", "counties", "railways", "us_states"]
+			"name": "INFRASTRUCTURES EDUCATIVES",
+						"collapsed": false,
+
+			"layers": ["etablissementScholairesAll","universite_institut"]
 		},
+
 		{
-			"name": "WMS/WFS layers",
-			"layers": ["US_population", "countries"],
-			"exclusive": false
-		}
+			"name": "INFRASTUCTURE CULTURELLE",
+			"layers": ["infraCulturelle","arts_centre","attraction","chefferieAll"]
+		},
+
+		{
+			"name": "INFRASTUCTURE SPORTIVES",
+			"layers": ["infraSportives","stades","autre_stade"]
+		},
+
+		{
+			"name": "AUTRES",
+			"layers": ["infraEconomique","infraAdminAll"]
+		},
+
+		{
+			"name": "INFRASTRUCTURES BANQUAIRE",
+			"layers": ["bank_distincts","banques"]
+		},
+
+		{
+			"name": "INFRASTRUCTURES DE TRANSPORT",
+			"layers": ["careffour_rond_points","point_interest","station_services"]
+		},
+
+		{
+			"name": "INFRASTRUCTURES TOURISTIQUES",
+			"layers": ["hotel"]
+		},
+
+		{
+			"name": "INFRASTRUCTURES RELIGIEUSE",
+			"layers": ["infra_religieuses"]
+		},
+
+		{
+			"name": "INFRASTRUCTURES COMMERCIALES",
+			"layers": ["marches","supermarket"]
+		},
+
+		{
+			"name": "INFRASTRUCTURE ADMINISTRATIVES",
+			"layers": ["mairies_douala"]
+		},
+
+		{
+			"name": "INFRASTRUCTURE PUBLIQUES",
+			"layers": ["parks"]
+		},
+
+		{
+			"name": "INFRASTRUCTURES DE SÉCURITÉ",
+			"layers": ["sevice_police"]
+		},
+
+		{
+			"name": "INFRASTRUCTURES FUNÉRAIRES",
+			"layers": ["cimetiaire"]
+		},
+
+
+		// {
+		// 	"name": "GeoJSON layers",
+		// 	"layers": ["chefferieAll","etablissementSanitaire","etablissementScholaireAll","infraAdminAll","infaCulturelle","infraEconomique","infraSportives","sante"]
+		// },
+		
 	],
 	"projections": [
 		{4269: '+proj=longlat +ellps=GRS80 +datum=NAD83 +no_defs '}
@@ -97,64 +169,7 @@ var config = {
 		"stroke": true
 	},
 	"layers": [
-	{
-    "id": "theatres",
-    "name": "Theatres",
-    "type": "geoJSON",
-    "cluster": true,
-    "showCoverageOnHover": false,
-    "minZoom": 12,
-    "url": "./data/theatres.geojson",
-    "icon": {
-        "iconUrl": "./img/theater.png",
-        "iconSize": [24,28]
-    },
-    "style": {
-    "stroke": true,
-    "fillColor": "#00FFFF",
-    "fillOpacity": 0.5,
-    "radius": 10,
-    "weight": 0.5,
-    "opacity": 1,
-    "color": '#727272',
-    },
-	  "visible": false,
-	  // "label": {
-	  // 	"name": "NAME",
-	  // 	"minZoom": 14
-	  // }
-	},
-	{
-    "id": "museums",
-    "type": "geoJSON",
-    "cluster": true,
-    "showCoverageOnHover": false,
-    "minZoom": 12,
-    "url": "./data/museums.geojson",
-    "style": {
-        "stroke": true,
-        "fillColor": "#00FFFF",
-        "fillOpacity": 0.5,
-        "radius": 10,
-        "weight": 0.5,
-        "opacity": 1,
-        "color": '#727272'
-		  },
-		  "icon": {
-		      "iconUrl": "./img/museum.png",
-		      "iconSize": [24,28]
-		  },
-		  "visible": false,
-		  // "label": {
-		  // 	"name": "NAME",
-		  // 	"minZoom": 14
-		  // }
-		},
-
-
-
-		
-		
+	
 
 {
     "id": "chefferieAll",
@@ -173,7 +188,7 @@ var config = {
         "color": '#FF0000'
     },
     "icon": {
-        "iconUrl": "./img/museum.png",
+        "iconUrl": "./img/chefferie.jpeg",
         "iconSize": [24, 28]
     },
     "visible": true,
@@ -225,7 +240,7 @@ var config = {
 			"color": "#FF0000"
 	},
 	"icon": {
-			"iconUrl": "./img/hospital.png", 
+			"iconUrl": "./img/hospital.jpeg", 
 			"iconSize": [24, 28]
 	},
 	"visible": true,
@@ -338,7 +353,7 @@ var config = {
 			"color": "#FF0000"
 	},
 	"icon": {
-			"iconUrl": "./img/infrastructure.png",  
+			"iconUrl": "./img/infrastructure.jpeg",  
 			"iconSize": [24, 28]
 	},
 	"visible": true,
@@ -622,211 +637,1075 @@ var config = {
 },
 
 
+{
+	"id": "pharmacy",
+	"type": "geoJSON",
+	"cluster": true,
+	"showCoverageOnHover": false,
+	"minZoom": 12,
+	"url": "./data/pharmacy.geojson",
+	"style": {
+			"stroke": true,
+			"fillColor": "#00FF00",
+			"fillOpacity": 0.5,
+			"radius": 8,
+			"weight": 1,
+			"opacity": 1,
+			"color": "#008000"
+	},
+	"icon": {
+			"iconUrl": "./img/health_facility.jpeg",
+			"iconSize": [24, 28]
+	},
+	"visible": true,
+	"popup": {
+			"fields": [
+					{"name": "name", "alias": "Pharmacy Name"},
+					{"name": "fclass", "alias": "Category"},
+					{"name": "osm_id", "alias": "OSM ID"}
+			]
+	},
+	"queryWidget": {
+			"queries": [
+					{"name": "name", "alias": "Pharmacy Name", "defaultOperator": "starts with"},
+					{"name": "fclass", "alias": "Category", "type": "text"},
+					{"name": "osm_id", "alias": "OSM ID", "type": "numeric"}
+			],
+			"outFields": [
+					{"name": "name", "alias": "Pharmacy Name"},
+					{"name": "fclass", "alias": "Category"},
+					{"name": "osm_id", "alias": "OSM ID"}
+			]
+	},
+	"filters": [
+			{"name": "name", "alias": "Pharmacy Name", "type": "text"},
+			{"name": "fclass", "alias": "Category", "type": "text"},
+			{"name": "osm_id", "alias": "OSM ID", "type": "numeric"}
+	]
+},
 
-		{
-			"id": "cities",
-			"name": "US cities (feature)",
-			"type": "agsFeatureLayer",
-			"cluster": true,
-			"showCoverageOnHover": false,
-			"removeOutsideVisibleBounds": true,
-			"url": "http://sampleserver6.arcgisonline.com/arcgis/rest/services/USA/MapServer/0",
-			"popup": true,
-			"tooltipField": "areaname",
-			"outFields": [
-				{"name": "areaname", "alias": "Name"},
-				{"name": "st", "alias": "State"},
-				{"name": "pop2000", "alias": "Population"},
-				{"name": "class", "alias": "Class"},
-				{"name": "objectid"}
-			],
-			"visible": true,
-			"queryWidget": {
-				"queries" : [
-					{"name": "areaname", "alias": "Name", "defaultOperator": "starts with"},
-					{"name": "pop2000", "alias": "Population", "type": "numeric"},
-					{"name": "capital", "alias": "Capital", "type": "boolean"}
-				],
-				"outFields": [
-					{"name": "areaname", "alias": "Name"},
-					{"name": "st", "alias": "State"},
-					{"name": "pop2000", "alias": "Population"},
-					{"name": "class", "alias": "Class"},
-					{"name": "capital", "alias": "Capital", "type": "boolean"},
-				]
-			},
-			"filters": [
-				{"name": "pop2000", "alias": "Population", "type": "numeric"},
-				{"name": "st", "alias": "State abbreviation"},
-			],
-			"style": {
-				"stroke": true,
-		    "fillColor": "#00FFFF",
-		    "fillOpacity": 0.5,
-		    "radius": 10,
-		    "weight": 0.5,
-		    "opacity": 1,
-		    "color": '#727272'
-		  },
-		},
-		{
-			"id": "railways",
-			"name": "USA Railways (feature)",
-			"type": "agsFeatureLayer",
-			"url": "https://services.arcgis.com/rOo16HdIMeOBI4Mb/ArcGIS/rest/services/USA_Rail_Network/FeatureServer/0",
-			"visible": false,
-			"minZoom": 12,
-			"useCors": false,
-			"popup": true,
-			"fields": ["FID","RROWNER1","RR_CLASS", "RAILROAD", "ABANDONED"],
-			"style": {
-				"stroke": true,
-		    "radius": 10,
-		    "weight": 2,
-		    "opacity": 1,
-		    "color": "#FF0000"
-		  },
-			"queryWidget": {
-				"queries" : [
-					{"name": "RAILROAD", "alias": "Name"}
-				],
-				"outFields": [
-					{"name": "RAILROAD", "alias": "Name"},
-					{"name": "RROWNER1", "alias": "Owner"}
-				],
-				"maxAllowableOffset": 10
-			}
-		},
-		{
-			"id": "counties",
-			"name": "Counties (dynamic)",
-			"type": "agsDynamicLayer",
-			"url": "https://sampleserver1.arcgisonline.com/ArcGIS/rest/services/Demographics/ESRI_Census_USA/MapServer/",
-			"layers": [3],
-			"minZoom": 6,
-			"format": 'png24',
-			"transparent": true,
-			//"layerDefs": {3:"POP2000 > 1000000"},
-			"useCors": false,
-			"visible": true,
-			"identify": {
-				"layerLabel": "Census counties",
-				"layerName": "Coarse Counties",
-				"primaryField": "NAME",
-				"outFields": [
-					{"name": "STATE_NAME", "alias": "State"},
-					{"name": "POP2007", "alias": "Population"}
-				],
-				"maxAllowableOffset": 0.001
-			},
-			"queryWidget": {
-				"queries" : [
-					{"name": "NAME", "alias": "County name"},
-					{"name": "STATE_NAME", "alias": "State name"},
-					{"name": "POP2000", "alias": "Population", "type": "numeric"}
-				],
-				"outFields": [
-					{"name": "NAME", "alias": "County name"},
-					{"name": "STATE_NAME", "alias": "State name"},
-					{"name": "POP2000", "alias": "Population", "thousands": true, "hidden": true}
-				],
-				"layerIndex": 3,
-				"maxAllowableOffset": 0.001
-			},
-			"filters": [
-				{"name": "POP2000", "alias": "Population", "type": "numeric"}
+{
+	"id": "clinic",
+	"type": "geoJSON",
+	"cluster": true,
+	"showCoverageOnHover": false,
+	"minZoom": 12,
+	"url": "./data/clinic.geojson",
+	"style": {
+			"stroke": true,
+			"fillColor": "#FFB6C1",
+			"fillOpacity": 0.5,
+			"radius": 8,
+			"weight": 1,
+			"opacity": 1,
+			"color": "#FF69B4"
+	},
+	"icon": {
+			"iconUrl": "./img/health_facility.jpeg",
+			"iconSize": [24, 28]
+	},
+	"visible": true,
+	"popup": {
+			"fields": [
+					{"name": "name", "alias": "Clinic Name"},
+					{"name": "fclass", "alias": "Category"},
+					{"name": "osm_id", "alias": "OSM ID"}
 			]
-		},
-		{
-			"id": "us_states",
-			"name": "US States, Pop > 5m (dyn)",
-			"type": "agsDynamicLayer",
-			"url": "https://sampleserver1.arcgisonline.com/ArcGIS/rest/services/Demographics/ESRI_Census_USA/MapServer/",
-			"layers": [5],
-			"format": 'png24',
-			"transparent": true,
-			// "layerDefs": {5:"POP2007 > 5000000"},
-			"useCors": false,
-			"visible": true,
-			"identify": {
-				"layerName": "states",
-				"primaryField": "STATE_NAME",
-				"outFields": [
-					{"name": "STATE_NAME", "alias": "State"},
-					{"name": "POP2007", "alias": "Population", "thousands": true},
-					{"name": "POP07_SQMI", "alias": "Population density", "decimals": 0}
-				],
-				"maxAllowableOffset": 0.001
-			},
-			"queryWidget": {
-				"queries" : [
-					{"name": "STATE_NAME", "alias": "State name"},
-					{"name": "POP2000", "alias": "Population", "type": "numeric"}
-				],
-				"outFields": [
-					{"name": "STATE_NAME", "alias": "State name"},
-					{"name": "POP2000", "alias": "Population", "thousands": true},
-					{"name": "MALES", "alias": "No. Males", "thousands": true},
-					{"name": "FEMALES", "alias": "No. Females", "thousands": true},
-					{"name": "SQMI", "alias": "Area (sqmi)", "thousands": true, "decimals": 1}
-				],
-				"layerIndex": 5,
-				"maxAllowableOffset": 0.001,
-			},
-			"filters": [
-				{"name": "MED_AGE", "alias": "Median age", "type": "numeric"},
-				{"name": "POP2000", "alias": "Population", "type": "numeric"}
+	},
+	"queryWidget": {
+			"queries": [
+					{"name": "name", "alias": "Clinic Name", "defaultOperator": "starts with"},
+					{"name": "fclass", "alias": "Category", "type": "text"},
+					{"name": "osm_id", "alias": "OSM ID", "type": "numeric"}
 			],
-			"maxZoom": 10
-		},
-		{
-			"id": "US_population",
-			"name": "US Population (WMS)",
-			"type": "wmsTiledLayer",
-			"url": "https://demo.geo-solutions.it/geoserver/wfs",
-			"layers": "topp:states",
-			'EPSG': 4326,
-      "visible": false,
-      "format": 'image/png',
-      "transparent": true,
-      "geomField": "the_geom",
-      "queryWidget": {
-				"queries" : [
-					{"name": "STATE_NAME", "alias": "Name"},
-					{"name": "STATE_ABBR", "alias": "Abbreviation"}
-				]
-			},
-			"identify": {
-				"layerName": "states",
-				"buffer": 10,
-				"outFields": [
-					{"name": "STATE_NAME", "alias": "Name"},
-					{"name": "STATE_ABBR", "alias": "Abbreviation"},
-					{"name": "FAMILIES", "alias": "Num families", "thousands": true}
-				]
-			},
 			"outFields": [
-				{"name": "STATE_NAME", "alias": "Name X"},
-				{"name": "STATE_ABBR", "alias": "Abbreviation"},
-				{"name": "FAMILIES", "alias": "No. Families", "thousands": true},
-				{"name": "LAND_KM", "alias": "sq. km", "thousands": true, "decimals": 1, "hidden": true},
+					{"name": "name", "alias": "Clinic Name"},
+					{"name": "fclass", "alias": "Category"},
+					{"name": "osm_id", "alias": "OSM ID"}
 			]
-		},
-		{
-			"id": "countries",
-			"name": "World countries (WFS)",
-			"type": "WFS",
-			"url": "https://demo.boundlessgeo.com/geoserver/opengeo/wfs",
-			"typeName": "opengeo:countries",
-      "visible": false,
-      "popup": true,
-      "geomField": "the_geom",
-      "outFields": [
-      	{"name": "name", "alias": "Name"},
-      	{"name": "economy", "alias": "Economy"},
-      	{"name": "income_grp", "alias": "Income Group"},
-      	{"name": "pop_est", "alias": "Population estimate", "thousands": true}
-      ]
-		}
+	},
+	"filters": [
+			{"name": "name", "alias": "Clinic Name", "type": "text"},
+			{"name": "fclass", "alias": "Category", "type": "text"},
+			{"name": "osm_id", "alias": "OSM ID", "type": "numeric"}
+	]
+},
+
+{
+	"id": "arts_centre",
+	"type": "geoJSON",
+	"cluster": true,
+	"showCoverageOnHover": false,
+	"minZoom": 12,
+	"url": "./data/arts_centre.geojson",
+	"style": {
+			"stroke": true,
+			"fillColor": "#FFD700",
+			"fillOpacity": 0.5,
+			"radius": 8,
+			"weight": 1,
+			"opacity": 1,
+			"color": "#FFA500"
+	},
+	"icon": {
+			"iconUrl": "./img/chefferie.jpeg",
+			"iconSize": [24, 28]
+	},
+	"visible": true,
+	"popup": {
+			"fields": [
+					{"name": "name", "alias": "Arts Centre Name"},
+					{"name": "fclass", "alias": "Category"},
+					{"name": "osm_id", "alias": "OSM ID"}
+			]
+	},
+	"queryWidget": {
+			"queries": [
+					{"name": "name", "alias": "Arts Centre Name", "defaultOperator": "starts with"},
+					{"name": "fclass", "alias": "Category", "type": "text"},
+					{"name": "osm_id", "alias": "OSM ID", "type": "numeric"}
+			],
+			"outFields": [
+					{"name": "name", "alias": "Arts Centre Name"},
+					{"name": "fclass", "alias": "Category"},
+					{"name": "osm_id", "alias": "OSM ID"}
+			]
+	},
+	"filters": [
+			{"name": "name", "alias": "Arts Centre Name", "type": "text"},
+			{"name": "fclass", "alias": "Category", "type": "text"},
+			{"name": "osm_id", "alias": "OSM ID", "type": "numeric"}
+	]
+},
+
+{
+	"id": "attraction",
+	"type": "geoJSON",
+	"cluster": true,
+	"showCoverageOnHover": false,
+	"minZoom": 12,
+	"url": "./data/attraction.geojson",
+	"style": {
+			"stroke": true,
+			"fillColor": "#FF4500",
+			"fillOpacity": 0.6,
+			"radius": 8,
+			"weight": 1,
+			"opacity": 1,
+			"color": "#DC143C"
+	},
+	"icon": {
+			"iconUrl": "./img/parks.jpeg",
+			"iconSize": [24, 28]
+	},
+	"visible": true,
+	"popup": {
+			"fields": [
+					{"name": "name", "alias": "Attraction Name"},
+					{"name": "fclass", "alias": "Category"},
+					{"name": "osm_id", "alias": "OSM ID"}
+			]
+	},
+	"queryWidget": {
+			"queries": [
+					{"name": "name", "alias": "Attraction Name", "defaultOperator": "starts with"},
+					{"name": "fclass", "alias": "Category", "type": "text"},
+					{"name": "osm_id", "alias": "OSM ID", "type": "numeric"}
+			],
+			"outFields": [
+					{"name": "name", "alias": "Attraction Name"},
+					{"name": "fclass", "alias": "Category"},
+					{"name": "osm_id", "alias": "OSM ID"}
+			]
+	},
+	"filters": [
+			{"name": "name", "alias": "Attraction Name", "type": "text"},
+			{"name": "fclass", "alias": "Category", "type": "text"},
+			{"name": "osm_id", "alias": "OSM ID", "type": "numeric"}
+	]
+},
+
+{
+	"id": "autre_stade",
+	"type": "geoJSON",
+	"cluster": true,
+	"showCoverageOnHover": false,
+	"minZoom": 12,
+	"url": "./data/autre_stade.geojson",
+	"style": {
+			"stroke": true,
+			"fillColor": "#1E90FF",
+			"fillOpacity": 0.6,
+			"radius": 8,
+			"weight": 1,
+			"opacity": 1,
+			"color": "#4682B4"
+	},
+	"icon": {
+			"iconUrl": "./img/stade.jpeg",
+			"iconSize": [24, 28]
+	},
+	"visible": true,
+	"popup": {
+			"fields": [
+					{"name": "name", "alias": "Stadium Name"},
+					{"name": "fclass", "alias": "Category"},
+					{"name": "osm_id", "alias": "OSM ID"}
+			]
+	},
+	"queryWidget": {
+			"queries": [
+					{"name": "name", "alias": "Stadium Name", "defaultOperator": "starts with"},
+					{"name": "fclass", "alias": "Category", "type": "text"},
+					{"name": "osm_id", "alias": "OSM ID", "type": "numeric"}
+			],
+			"outFields": [
+					{"name": "name", "alias": "Stadium Name"},
+					{"name": "fclass", "alias": "Category"},
+					{"name": "osm_id", "alias": "OSM ID"}
+			]
+	},
+	"filters": [
+			{"name": "name", "alias": "Stadium Name", "type": "text"},
+			{"name": "fclass", "alias": "Category", "type": "text"},
+			{"name": "osm_id", "alias": "OSM ID", "type": "numeric"}
+	]
+},
+
+{
+	"id": "bank_distincts",
+	"type": "geoJSON",
+	"cluster": true,
+	"showCoverageOnHover": false,
+	"minZoom": 12,
+	"url": "./data/bank_distincts.geojson",
+	"style": {
+			"stroke": true,
+			"fillColor": "#32CD32",
+			"fillOpacity": 0.6,
+			"radius": 8,
+			"weight": 1,
+			"opacity": 1,
+			"color": "#228B22"
+	},
+	"icon": {
+			"iconUrl": "./img/banque.jpeg",
+			"iconSize": [24, 28]
+	},
+	"visible": true,
+	"popup": {
+			"fields": [
+					{"name": "name", "alias": "Bank Name"},
+					{"name": "fclass", "alias": "Category"},
+					{"name": "osm_id", "alias": "OSM ID"}
+			]
+	},
+	"queryWidget": {
+			"queries": [
+					{"name": "name", "alias": "Bank Name", "defaultOperator": "starts with"},
+					{"name": "fclass", "alias": "Category", "type": "text"},
+					{"name": "osm_id", "alias": "OSM ID", "type": "numeric"}
+			],
+			"outFields": [
+					{"name": "name", "alias": "Bank Name"},
+					{"name": "fclass", "alias": "Category"},
+					{"name": "osm_id", "alias": "OSM ID"}
+			]
+	},
+	"filters": [
+			{"name": "name", "alias": "Bank Name", "type": "text"},
+			{"name": "fclass", "alias": "Category", "type": "text"},
+			{"name": "osm_id", "alias": "OSM ID", "type": "numeric"}
+	]
+},
+
+{
+	"id": "banques",
+	"type": "geoJSON",
+	"cluster": true,
+	"showCoverageOnHover": false,
+	"minZoom": 12,
+	"url": "./data/banques.geojson",
+	"style": {
+			"stroke": true,
+			"fillColor": "#FF4500",
+			"fillOpacity": 0.6,
+			"radius": 8,
+			"weight": 1,
+			"opacity": 1,
+			"color": "#B22222"
+	},
+	"icon": {
+			"iconUrl": "./img/banque.jpeg",
+			"iconSize": [24, 28]
+	},
+	"visible": true,
+	"popup": {
+			"fields": [
+					{"name": "name", "alias": "Bank Name"},
+					{"name": "fclass", "alias": "Category"},
+					{"name": "distance", "alias": "Distance"},
+					{"name": "angle", "alias": "Angle"}
+			]
+	},
+	"queryWidget": {
+			"queries": [
+					{"name": "name", "alias": "Bank Name", "defaultOperator": "starts with"},
+					{"name": "fclass", "alias": "Category", "type": "text"},
+					{"name": "distance", "alias": "Distance", "type": "numeric"},
+					{"name": "angle", "alias": "Angle", "type": "numeric"}
+			],
+			"outFields": [
+					{"name": "name", "alias": "Bank Name"},
+					{"name": "fclass", "alias": "Category"},
+					{"name": "distance", "alias": "Distance"},
+					{"name": "angle", "alias": "Angle"}
+			]
+	},
+	"filters": [
+			{"name": "name", "alias": "Bank Name", "type": "text"},
+			{"name": "fclass", "alias": "Category", "type": "text"},
+			{"name": "distance", "alias": "Distance", "type": "numeric"},
+			{"name": "angle", "alias": "Angle", "type": "numeric"}
+	]
+},
+
+{
+	"id": "careffour_rond_points",
+	"type": "geoJSON",
+	"cluster": true,
+	"showCoverageOnHover": false,
+	"minZoom": 10,
+	"url": "./data/careffour_rond_points.geojson",
+	"style": {
+			"stroke": true,
+			"fillColor": "#FFD700",
+			"fillOpacity": 0.8,
+			"radius": 10,
+			"weight": 2,
+			"opacity": 1,
+			"color": "#DAA520"
+	},
+	"icon": {
+			"iconUrl": "./img/route.jpeg",
+			"iconSize": [26, 30]
+	},
+	"visible": true,
+	"popup": {
+			"fields": [
+					{"name": "name", "alias": "Roundabout/Carrefour Name"}
+			]
+	},
+	"queryWidget": {
+			"queries": [
+					{"name": "name", "alias": "Roundabout/Carrefour Name", "defaultOperator": "starts with"}
+			],
+			"outFields": [
+					{"name": "name", "alias": "Roundabout/Carrefour Name"}
+			]
+	},
+	"filters": [
+			{"name": "name", "alias": "Roundabout/Carrefour Name", "type": "text"}
+	]
+},
+
+{
+	"id": "cimetiaire",
+	"type": "geoJSON",
+	"cluster": true,
+	"showCoverageOnHover": false,
+	"minZoom": 10,
+	"url": "./data/cimetiaire.geojson",
+	"style": {
+			"stroke": true,
+			"fillColor": "#A9A9A9",
+			"fillOpacity": 0.6,
+			"weight": 2,
+			"opacity": 1,
+			"color": "#696969"
+	},
+	"icon": {
+			"iconUrl": "./img/cimetiaire.jpeg",
+			"iconSize": [26, 30]
+	},
+	"visible": true,
+	"popup": {
+			"fields": [
+					{"name": "name", "alias": "Cemetery Name"},
+					{"name": "fclass", "alias": "Type"}
+			]
+	},
+	"queryWidget": {
+			"queries": [
+					{"name": "name", "alias": "Cemetery Name", "defaultOperator": "starts with"}
+			],
+			"outFields": [
+					{"name": "name", "alias": "Cemetery Name"},
+					{"name": "fclass", "alias": "Type"}
+			]
+	},
+	"filters": [
+			{"name": "fclass", "alias": "Type", "type": "text"}
+	]
+},
+
+{
+	"id": "hotel",
+	"type": "geoJSON",
+	"cluster": true,
+	"showCoverageOnHover": false,
+	"minZoom": 12,
+	"url": "./data/hotel.geojson",
+	"style": {
+			"stroke": true,
+			"fillColor": "#FFD700",
+			"fillOpacity": 0.7,
+			"weight": 2,
+			"opacity": 1,
+			"color": "#FFD700"
+	},
+	"icon": {
+			"iconUrl": "./img/hotel.jpeg",
+			"iconSize": [30, 30]
+	},
+	"visible": true,
+	"popup": {
+			"fields": [
+					{"name": "name", "alias": "Hotel Name"},
+					{"name": "fclass", "alias": "Type"}
+			]
+	},
+	"queryWidget": {
+			"queries": [
+					{"name": "name", "alias": "Hotel Name", "defaultOperator": "starts with"}
+			],
+			"outFields": [
+					{"name": "name", "alias": "Hotel Name"},
+					{"name": "fclass", "alias": "Type"}
+			]
+	},
+	"filters": [
+			{"name": "fclass", "alias": "Type", "type": "text"}
+	]
+},
+
+{
+	"id": "infra_religieuses",
+	"type": "geoJSON",
+	"cluster": true,
+	"showCoverageOnHover": false,
+	"minZoom": 12,
+	"url": "./data/infra_religieuses.geojson",
+	"style": {
+			"stroke": false,
+			"fillColor": "#8A2BE2",
+			"fillOpacity": 0.7,
+			"weight": 2,
+			"opacity": 1,
+			"color": "#8A2BE2"
+	},
+	"icon": {
+			"iconUrl": "./img/eglise.jpeg",
+			"iconSize": [30, 30]
+	},
+	"visible": true,
+	"popup": {
+			"fields": [
+					{"name": "name", "alias": "Name"},
+					{"name": "fclass", "alias": "Type"}
+			]
+	},
+	"queryWidget": {
+			"queries": [
+					{"name": "name", "alias": "Name", "defaultOperator": "starts with"}
+			],
+			"outFields": [
+					{"name": "name", "alias": "Name"},
+					{"name": "fclass", "alias": "Type"}
+			]
+	},
+	"filters": [
+			{"name": "fclass", "alias": "Type", "type": "text"}
+	]
+},
+
+{
+	"id": "mairies_douala",
+	"type": "geoJSON",
+	"cluster": true,
+	"showCoverageOnHover": false,
+	"minZoom": 12,
+	"url": "./data/infra_religieuses.geojson",
+	"style": {
+			"stroke": false,
+			"fillColor": "#8A2BE2",
+			"fillOpacity": 0.7,
+			"weight": 2,
+			"opacity": 1,
+			"color": "#8A2BE2"
+	},
+	"icon": {
+			"iconUrl": "./img/mairies.jpeg",
+			"iconSize": [30, 30]
+	},
+	"visible": true,
+	"popup": {
+			"fields": [
+					{"name": "name", "alias": "Name"},
+					{"name": "fclass", "alias": "Type"}
+			]
+	},
+	"queryWidget": {
+			"queries": [
+					{"name": "name", "alias": "Name", "defaultOperator": "starts with"}
+			],
+			"outFields": [
+					{"name": "name", "alias": "Name"},
+					{"name": "fclass", "alias": "Type"}
+			]
+	},
+	"filters": [
+			{"name": "fclass", "alias": "Type", "type": "text"}
+	]
+},
+
+{
+	"id": "marches",
+	"type": "geoJSON",
+	"cluster": true,
+	"showCoverageOnHover": false,
+	"minZoom": 12,
+	"url": "./data/marches.geojson",
+	"style": {
+			"stroke": true,
+			"color": "#FF4500",
+			"weight": 2,
+			"opacity": 0.8,
+			"fillColor": "#FFA07A",
+			"fillOpacity": 0.5
+	},
+	"icon": {
+			"iconUrl": "./img/market.jpeg",
+			"iconSize": [30, 30]
+	},
+	"visible": true,
+	"popup": {
+			"fields": [
+					{"name": "name", "alias": "Market Name"},
+					{"name": "osm_id", "alias": "OSM ID"}
+			]
+	},
+	"queryWidget": {
+			"queries": [
+					{"name": "name", "alias": "Market Name", "defaultOperator": "starts with"}
+			],
+			"outFields": [
+					{"name": "name", "alias": "Market Name"},
+					{"name": "osm_id", "alias": "OSM ID"}
+			]
+	},
+	"filters": [
+			{"name": "name", "alias": "Market Name", "type": "text"}
+	]
+},
+
+{
+	"id": "parks",
+	"type": "geoJSON",
+	"cluster": true,
+	"showCoverageOnHover": false,
+	"minZoom": 12,
+	"url": "./data/parks.geojson",
+	"style": {
+			"stroke": true,
+			"color": "#228B22",
+			"weight": 2,
+			"opacity": 0.8,
+			"fillColor": "#98FB98",
+			"fillOpacity": 0.5
+	},
+	"icon": {
+			"iconUrl": "./img/parks.jpeg",
+			"iconSize": [30, 30]
+	},
+	"visible": true,
+	"popup": {
+			"fields": [
+					{"name": "name", "alias": "Park Name"},
+					{"name": "osm_id", "alias": "OSM ID"}
+			]
+	},
+	"queryWidget": {
+			"queries": [
+					{"name": "name", "alias": "Park Name", "defaultOperator": "starts with"}
+			],
+			"outFields": [
+					{"name": "name", "alias": "Park Name"},
+					{"name": "osm_id", "alias": "OSM ID"}
+			]
+	},
+	"filters": [
+			{"name": "name", "alias": "Park Name", "type": "text"}
+	]
+},
+
+{
+	"id": "point_interest",
+	"type": "geoJSON",
+	"cluster": true,
+	"showCoverageOnHover": false,
+	"minZoom": 12,
+	"url": "./data/point_interest.geojson",
+	"style": {
+			"stroke": false,
+			"color": "#FF4500",
+			"weight": 1,
+			"opacity": 0.8,
+			"fillColor": "#FFD700",
+			"fillOpacity": 0.8
+	},
+	"icon": {
+			"iconUrl": "./img/route.jpeg",
+			"iconSize": [24, 24]
+	},
+	"visible": true,
+	"popup": {
+			"fields": [
+					{"name": "name", "alias": "Point of Interest"}
+			]
+	},
+	"queryWidget": {
+			"queries": [
+					{"name": "name", "alias": "Point of Interest Name", "defaultOperator": "starts with"}
+			],
+			"outFields": [
+					{"name": "name", "alias": "Point of Interest"}
+			]
+	},
+	"filters": [
+			{"name": "name", "alias": "Point of Interest Name", "type": "text"}
+	]
+},
+
+{
+	"id": "sevice_police",
+	"type": "geoJSON",
+	"cluster": true,
+	"showCoverageOnHover": false,
+	"minZoom": 12,
+	"url": "./data/sevice_police.geojson",
+	"style": {
+			"stroke": false,
+			"color": "#0000FF",
+			"weight": 1,
+			"opacity": 0.8,
+			"fillColor": "#ADD8E6",
+			"fillOpacity": 0.8
+	},
+	"icon": {
+			"iconUrl": "./img/police.jpeg",
+			"iconSize": [24, 24]
+	},
+	"visible": true,
+	"popup": {
+			"fields": [
+					{"name": "name", "alias": "Service Police"}
+			]
+	},
+	"queryWidget": {
+			"queries": [
+					{"name": "name", "alias": "Service Name", "defaultOperator": "starts with"}
+			],
+			"outFields": [
+					{"name": "name", "alias": "Service Name"}
+			]
+	},
+	"filters": [
+			{"name": "name", "alias": "Service Name", "type": "text"}
+	]
+},
+
+{
+	"id": "stades",
+	"type": "geoJSON",
+	"cluster": true,
+	"showCoverageOnHover": false,
+	"minZoom": 12,
+	"url": "./data/stades.geojson",
+	"style": {
+			"stroke": true,
+			"color": "#FF5733",
+			"weight": 2,
+			"opacity": 0.8,
+			"fillColor": "#FFC300",
+			"fillOpacity": 0.4
+	},
+	"icon": {
+			"iconUrl": "./img/stade.jpeg",
+			"iconSize": [24, 24]
+	},
+	"visible": true,
+	"popup": {
+			"fields": [
+					{"name": "name", "alias": "Stadium Name"}
+			]
+	},
+	"queryWidget": {
+			"queries": [
+					{"name": "name", "alias": "Stadium Name", "defaultOperator": "starts with"}
+			],
+			"outFields": [
+					{"name": "name", "alias": "Stadium Name"}
+			]
+	},
+	"filters": [
+			{"name": "name", "alias": "Stadium Name", "type": "text"}
+	]
+},
+
+{
+	"id": "station_services",
+	"type": "geoJSON",
+	"cluster": true,
+	"showCoverageOnHover": false,
+	"minZoom": 12,
+	"url": "./data/stations_services.geojson",
+	"style": {
+			"stroke": true,
+			"color": "#00BFFF",
+			"weight": 2,
+			"opacity": 0.8,
+			"fillColor": "#87CEFA",
+			"fillOpacity": 0.5
+	},
+	"icon": {
+			"iconUrl": "./img/station.jpeg",
+			"iconSize": [24, 24]
+	},
+	"visible": true,
+	"popup": {
+			"fields": [
+					{"name": "name", "alias": "Service Name"}
+			]
+	},
+	"queryWidget": {
+			"queries": [
+					{"name": "name", "alias": "Service Name", "defaultOperator": "starts with"}
+			],
+			"outFields": [
+					{"name": "name", "alias": "Service Name"}
+			]
+	},
+	"filters": [
+			{"name": "name", "alias": "Service Name", "type": "text"}
+	]
+},
+
+{
+	"id": "supermarket",
+	"type": "geoJSON",
+	"cluster": true,
+	"showCoverageOnHover": false,
+	"minZoom": 14,
+	"url": "./data/supermarket.geojson",
+	"style": {
+			"stroke": true,
+			"color": "#FF6347",
+			"weight": 2,
+			"opacity": 0.8,
+			"fillColor": "#FFA07A",
+			"fillOpacity": 0.6
+	},
+	"icon": {
+			"iconUrl": "./img/market.jpeg",
+			"iconSize": [24, 24]
+	},
+	"visible": true,
+	"popup": {
+			"fields": [
+					{"name": "name", "alias": "Supermarket Name"}
+			]
+	},
+	"queryWidget": {
+			"queries": [
+					{"name": "name", "alias": "Supermarket Name", "defaultOperator": "starts with"}
+			],
+			"outFields": [
+					{"name": "name", "alias": "Supermarket Name"}
+			]
+	},
+	"filters": [
+			{"name": "name", "alias": "Supermarket Name", "type": "text"}
+	]
+},
+
+{
+	"id": "universite_institut",
+	"type": "geoJSON",
+	"cluster": true,
+	"showCoverageOnHover": false,
+	"minZoom": 14,
+	"url": "./data/universite_institut.geojson",
+	"style": {
+			"stroke": true,
+			"color": "#1E90FF",
+			"weight": 2,
+			"opacity": 0.8,
+			"fillColor": "#ADD8E6",
+			"fillOpacity": 0.6
+	},
+	"icon": {
+			"iconUrl": "./img/school.png",
+			"iconSize": [24, 24]
+	},
+	"visible": true,
+	"popup": {
+			"fields": [
+					{"name": "name", "alias": "University/Institute Name"}
+			]
+	},
+	"queryWidget": {
+			"queries": [
+					{"name": "name", "alias": "University/Institute Name", "defaultOperator": "starts with"}
+			],
+			"outFields": [
+					{"name": "name", "alias": "University/Institute Name"}
+			]
+	},
+	"filters": [
+			{"name": "name", "alias": "University/Institute Name", "type": "text"}
+	]
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+		// {
+		// 	"id": "cities",
+		// 	"name": "US cities (feature)",
+		// 	"type": "agsFeatureLayer",
+		// 	"cluster": true,
+		// 	"showCoverageOnHover": false,
+		// 	"removeOutsideVisibleBounds": true,
+		// 	"url": "http://sampleserver6.arcgisonline.com/arcgis/rest/services/USA/MapServer/0",
+		// 	"popup": true,
+		// 	"tooltipField": "areaname",
+		// 	"outFields": [
+		// 		{"name": "areaname", "alias": "Name"},
+		// 		{"name": "st", "alias": "State"},
+		// 		{"name": "pop2000", "alias": "Population"},
+		// 		{"name": "class", "alias": "Class"},
+		// 		{"name": "objectid"}
+		// 	],
+		// 	"visible": true,
+		// 	"queryWidget": {
+		// 		"queries" : [
+		// 			{"name": "areaname", "alias": "Name", "defaultOperator": "starts with"},
+		// 			{"name": "pop2000", "alias": "Population", "type": "numeric"},
+		// 			{"name": "capital", "alias": "Capital", "type": "boolean"}
+		// 		],
+		// 		"outFields": [
+		// 			{"name": "areaname", "alias": "Name"},
+		// 			{"name": "st", "alias": "State"},
+		// 			{"name": "pop2000", "alias": "Population"},
+		// 			{"name": "class", "alias": "Class"},
+		// 			{"name": "capital", "alias": "Capital", "type": "boolean"},
+		// 		]
+		// 	},
+		// 	"filters": [
+		// 		{"name": "pop2000", "alias": "Population", "type": "numeric"},
+		// 		{"name": "st", "alias": "State abbreviation"},
+		// 	],
+		// 	"style": {
+		// 		"stroke": true,
+		//     "fillColor": "#00FFFF",
+		//     "fillOpacity": 0.5,
+		//     "radius": 10,
+		//     "weight": 0.5,
+		//     "opacity": 1,
+		//     "color": '#727272'
+		//   },
+		// },
+		// {
+		// 	"id": "railways",
+		// 	"name": "USA Railways (feature)",
+		// 	"type": "agsFeatureLayer",
+		// 	"url": "https://services.arcgis.com/rOo16HdIMeOBI4Mb/ArcGIS/rest/services/USA_Rail_Network/FeatureServer/0",
+		// 	"visible": false,
+		// 	"minZoom": 12,
+		// 	"useCors": false,
+		// 	"popup": true,
+		// 	"fields": ["FID","RROWNER1","RR_CLASS", "RAILROAD", "ABANDONED"],
+		// 	"style": {
+		// 		"stroke": true,
+		//     "radius": 10,
+		//     "weight": 2,
+		//     "opacity": 1,
+		//     "color": "#FF0000"
+		//   },
+		// 	"queryWidget": {
+		// 		"queries" : [
+		// 			{"name": "RAILROAD", "alias": "Name"}
+		// 		],
+		// 		"outFields": [
+		// 			{"name": "RAILROAD", "alias": "Name"},
+		// 			{"name": "RROWNER1", "alias": "Owner"}
+		// 		],
+		// 		"maxAllowableOffset": 10
+		// 	}
+		// },
+		// {
+		// 	"id": "counties",
+		// 	"name": "Counties (dynamic)",
+		// 	"type": "agsDynamicLayer",
+		// 	"url": "https://sampleserver1.arcgisonline.com/ArcGIS/rest/services/Demographics/ESRI_Census_USA/MapServer/",
+		// 	"layers": [3],
+		// 	"minZoom": 6,
+		// 	"format": 'png24',
+		// 	"transparent": true,
+		// 	//"layerDefs": {3:"POP2000 > 1000000"},
+		// 	"useCors": false,
+		// 	"visible": true,
+		// 	"identify": {
+		// 		"layerLabel": "Census counties",
+		// 		"layerName": "Coarse Counties",
+		// 		"primaryField": "NAME",
+		// 		"outFields": [
+		// 			{"name": "STATE_NAME", "alias": "State"},
+		// 			{"name": "POP2007", "alias": "Population"}
+		// 		],
+		// 		"maxAllowableOffset": 0.001
+		// 	},
+		// 	"queryWidget": {
+		// 		"queries" : [
+		// 			{"name": "NAME", "alias": "County name"},
+		// 			{"name": "STATE_NAME", "alias": "State name"},
+		// 			{"name": "POP2000", "alias": "Population", "type": "numeric"}
+		// 		],
+		// 		"outFields": [
+		// 			{"name": "NAME", "alias": "County name"},
+		// 			{"name": "STATE_NAME", "alias": "State name"},
+		// 			{"name": "POP2000", "alias": "Population", "thousands": true, "hidden": true}
+		// 		],
+		// 		"layerIndex": 3,
+		// 		"maxAllowableOffset": 0.001
+		// 	},
+		// 	"filters": [
+		// 		{"name": "POP2000", "alias": "Population", "type": "numeric"}
+		// 	]
+		// },
+		// {
+		// 	"id": "us_states",
+		// 	"name": "US States, Pop > 5m (dyn)",
+		// 	"type": "agsDynamicLayer",
+		// 	"url": "https://sampleserver1.arcgisonline.com/ArcGIS/rest/services/Demographics/ESRI_Census_USA/MapServer/",
+		// 	"layers": [5],
+		// 	"format": 'png24',
+		// 	"transparent": true,
+		// 	// "layerDefs": {5:"POP2007 > 5000000"},
+		// 	"useCors": false,
+		// 	"visible": true,
+		// 	"identify": {
+		// 		"layerName": "states",
+		// 		"primaryField": "STATE_NAME",
+		// 		"outFields": [
+		// 			{"name": "STATE_NAME", "alias": "State"},
+		// 			{"name": "POP2007", "alias": "Population", "thousands": true},
+		// 			{"name": "POP07_SQMI", "alias": "Population density", "decimals": 0}
+		// 		],
+		// 		"maxAllowableOffset": 0.001
+		// 	},
+		// 	"queryWidget": {
+		// 		"queries" : [
+		// 			{"name": "STATE_NAME", "alias": "State name"},
+		// 			{"name": "POP2000", "alias": "Population", "type": "numeric"}
+		// 		],
+		// 		"outFields": [
+		// 			{"name": "STATE_NAME", "alias": "State name"},
+		// 			{"name": "POP2000", "alias": "Population", "thousands": true},
+		// 			{"name": "MALES", "alias": "No. Males", "thousands": true},
+		// 			{"name": "FEMALES", "alias": "No. Females", "thousands": true},
+		// 			{"name": "SQMI", "alias": "Area (sqmi)", "thousands": true, "decimals": 1}
+		// 		],
+		// 		"layerIndex": 5,
+		// 		"maxAllowableOffset": 0.001,
+		// 	},
+		// 	"filters": [
+		// 		{"name": "MED_AGE", "alias": "Median age", "type": "numeric"},
+		// 		{"name": "POP2000", "alias": "Population", "type": "numeric"}
+		// 	],
+		// 	"maxZoom": 10
+		// },
+		// {
+		// 	"id": "US_population",
+		// 	"name": "US Population (WMS)",
+		// 	"type": "wmsTiledLayer",
+		// 	"url": "https://demo.geo-solutions.it/geoserver/wfs",
+		// 	"layers": "topp:states",
+		// 	'EPSG': 4326,
+    //   "visible": false,
+    //   "format": 'image/png',
+    //   "transparent": true,
+    //   "geomField": "the_geom",
+    //   "queryWidget": {
+		// 		"queries" : [
+		// 			{"name": "STATE_NAME", "alias": "Name"},
+		// 			{"name": "STATE_ABBR", "alias": "Abbreviation"}
+		// 		]
+		// 	},
+		// 	"identify": {
+		// 		"layerName": "states",
+		// 		"buffer": 10,
+		// 		"outFields": [
+		// 			{"name": "STATE_NAME", "alias": "Name"},
+		// 			{"name": "STATE_ABBR", "alias": "Abbreviation"},
+		// 			{"name": "FAMILIES", "alias": "Num families", "thousands": true}
+		// 		]
+		// 	},
+		// 	"outFields": [
+		// 		{"name": "STATE_NAME", "alias": "Name X"},
+		// 		{"name": "STATE_ABBR", "alias": "Abbreviation"},
+		// 		{"name": "FAMILIES", "alias": "No. Families", "thousands": true},
+		// 		{"name": "LAND_KM", "alias": "sq. km", "thousands": true, "decimals": 1, "hidden": true},
+		// 	]
+		// },
+		// {
+		// 	"id": "countries",
+		// 	"name": "World countries (WFS)",
+		// 	"type": "WFS",
+		// 	"url": "https://demo.boundlessgeo.com/geoserver/opengeo/wfs",
+		// 	"typeName": "opengeo:countries",
+    //   "visible": false,
+    //   "popup": true,
+    //   "geomField": "the_geom",
+    //   "outFields": [
+    //   	{"name": "name", "alias": "Name"},
+    //   	{"name": "economy", "alias": "Economy"},
+    //   	{"name": "income_grp", "alias": "Income Group"},
+    //   	{"name": "pop_est", "alias": "Population estimate", "thousands": true}
+    //   ]
+		// }
 	]
 }

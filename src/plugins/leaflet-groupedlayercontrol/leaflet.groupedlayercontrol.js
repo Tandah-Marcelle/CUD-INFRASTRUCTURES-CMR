@@ -186,6 +186,7 @@ L.Control.GroupedLayers = L.Control.extend({
     this._separator.style.display = overlaysPresent && baseLayersPresent ? '' : 'none';
   },
 
+
   _onLayerChange: function (e) {
     var obj = this._layers[L.Util.stamp(e.layer)],
       type;
