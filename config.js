@@ -2,7 +2,7 @@ var config = {
 	"requireArcGISLogin": false, // Does the user need to log in to ArcGIS Online or ArcGIS Server?
 	"tokenUrl": 'https://www.arcgis.com/sharing/generateToken', // ArcGIS token generation URL
 
-	"title": "CUD Infrastructure Map",
+	"title": "Douala Infrastructure Map",
 	"start": {
 		"maxZoom": 16,
 		// "center": [38.203,-99.799],
@@ -13,7 +13,7 @@ var config = {
 		"zoomControl": false
 	},
 	"about": {
-		"title": "Carte des infrastructures de Douala",
+		"title": "About the Douala Infrastructure Map",
 		"contents": "<p>Web map of public infrastructure in the Douala urban area (health, education, culture, sport, banking, transport, commerce) with a <strong>health-access layer</strong> showing how far people live from the nearest functional health facility.</p><p><strong>Sources:</strong> MINTP / INS GPS survey (2012), OpenStreetMap contributors (ODbL), WorldPop 2020 (CC BY 4.0).</p><p><strong>Limits:</strong> straight-line distances, 2012 facility data, modelled population. A screening tool, not a travel-time model.</p><p>Built on <a href='https://github.com/iag-geo/bootleaf'>BootLeaf</a> (Leaflet + Bootstrap). Details: <a href='https://github.com/Tandah-Marcelle/CUD-INFRASTRUCTURES-CMR'>project README</a>.</p>"
 	},
 	"controls": {
@@ -61,7 +61,7 @@ var config = {
 		}
 	},
 
-	"activeTool": "filterWidget", // options are identify/coordinates/queryWidget
+	"activeTool": null, // options are identify/coordinates/queryWidget
 	"basemaps": ['esriGray', 'esriDarkGray', 'esriStreets', 'OpenStreetMap', "Aerial"],
 	"bing_key": "enter your Bing Maps key",
 	"mapboxKey": "enter your MapBox key",
@@ -77,75 +77,75 @@ var config = {
 	// },
 	"tocCategories": [
 		{
-			"name": "INFRASTRUCTURES MEDICALES",
+			"name": "Health",
 			"collapsed": false,
 			"layers": ["etablissementSanitaire","sante","pharmacy","clinic"]
 		},
 
 		{
-			"name": "INFRASTRUCTURES EDUCATIVES",
+			"name": "Education",
 						"collapsed": false,
 
 			"layers": ["etablissementScholairesAll","universite_institut"]
 		},
 
 		{
-			"name": "INFRASTUCTURE CULTURELLE",
+			"name": "Culture",
 			"layers": ["infraCulturelle","arts_centre","attraction","chefferieAll"]
 		},
 
 		{
-			"name": "INFRASTUCTURE SPORTIVES",
+			"name": "Sports",
 			"layers": ["infraSportives","stades","autre_stade"]
 		},
 
 		{
-			"name": "AUTRES",
+			"name": "Economic and administrative",
 			"layers": ["infraEconomique","infraAdminAll"]
 		},
 
 		{
-			"name": "INFRASTRUCTURES BANQUAIRE",
+			"name": "Banking",
 			"layers": ["bank_distincts","banques"]
 		},
 
 		{
-			"name": "INFRASTRUCTURES DE TRANSPORT",
+			"name": "Transport",
 			"layers": ["careffour_rond_points","point_interest","station_services"]
 		},
 
 		{
-			"name": "INFRASTRUCTURES TOURISTIQUES",
+			"name": "Tourism",
 			"layers": ["hotel"]
 		},
 
 		{
-			"name": "INFRASTRUCTURES RELIGIEUSE",
+			"name": "Religion",
 			"layers": ["infra_religieuses"]
 		},
 
 		{
-			"name": "INFRASTRUCTURES COMMERCIALES",
+			"name": "Commerce",
 			"layers": ["marches","supermarket"]
 		},
 
 		{
-			"name": "INFRASTRUCTURE ADMINISTRATIVES",
+			"name": "Administration",
 			"layers": ["mairies_douala"]
 		},
 
 		{
-			"name": "INFRASTRUCTURE PUBLIQUES",
+			"name": "Public spaces",
 			"layers": ["parks"]
 		},
 
 		{
-			"name": "INFRASTRUCTURES DE SÉCURITÉ",
+			"name": "Security",
 			"layers": ["sevice_police"]
 		},
 
 		{
-			"name": "INFRASTRUCTURES FUNÉRAIRES",
+			"name": "Funerary",
 			"layers": ["cimetiaire"]
 		},
 
@@ -173,6 +173,7 @@ var config = {
 
 {
     "id": "chefferieAll",
+	"name": "Traditional chiefdoms (national)",
     "type": "geoJSON",
     "cluster": true,
     "showCoverageOnHover": false,
@@ -191,7 +192,7 @@ var config = {
         "iconUrl": "./img/chefferie.jpeg",
         "iconSize": [24, 28]
     },
-    "visible": true,
+    "visible": false,
     "popup": {
         "fields": [
             {"name": "NOM", "alias": "Name"},
@@ -225,6 +226,7 @@ var config = {
 
 {
 	"id": "etablissementSanitaire",
+	"name": "Health facilities (INS survey)",
 	"type": "geoJSON",
 	"cluster": true,
 	"showCoverageOnHover": false,
@@ -279,6 +281,7 @@ var config = {
 
 {
 	"id": "etablissementScholairesAll",
+	"name": "Schools (INS survey)",
 	"type": "geoJSON",
 	"cluster": true,
 	"showCoverageOnHover": false,
@@ -297,7 +300,7 @@ var config = {
 			"iconUrl": "./img/school.png",  
 			"iconSize": [24, 28]
 	},
-	"visible": true,
+	"visible": false,
 	"popup": {
 			"fields": [
 					{"name": "NOM", "alias": "Name"},
@@ -338,6 +341,7 @@ var config = {
 
 {
 	"id": "infraAdminAll",
+	"name": "Administrative buildings",
 	"type": "geoJSON",
 	"cluster": true,
 	"showCoverageOnHover": false,
@@ -356,7 +360,7 @@ var config = {
 			"iconUrl": "./img/infrastructure.jpeg",  
 			"iconSize": [24, 28]
 	},
-	"visible": true,
+	"visible": false,
 	"popup": {
 			"fields": [
 					{"name": "NOM", "alias": "Name"},
@@ -392,6 +396,7 @@ var config = {
 
 {
 	"id": "infraCulturelle",
+	"name": "Cultural sites",
 	"type": "geoJSON",
 	"cluster": true,
 	"showCoverageOnHover": false,
@@ -410,7 +415,7 @@ var config = {
 			"iconUrl": "./img/infrastructure.jpeg",  
 			"iconSize": [24, 28]
 	},
-	"visible": true,
+	"visible": false,
 	"popup": {
 			"fields": [
 					{"name": "NOM", "alias": "Name"},
@@ -450,6 +455,7 @@ var config = {
 
 {
 	"id": "infraEconomique",
+	"name": "Economic infrastructure",
 	"type": "geoJSON",
 	"cluster": true,
 	"showCoverageOnHover": false,
@@ -468,7 +474,7 @@ var config = {
 			"iconUrl": "./img/economic_infrastructure.png", 
 			"iconSize": [24, 28]
 	},
-	"visible": true,
+	"visible": false,
 	"popup": {
 			"fields": [
 					{"name": "NOM", "alias": "Name"},
@@ -508,6 +514,7 @@ var config = {
 
 {
 	"id": "infraSportives",
+	"name": "Sports facilities (INS survey)",
 	"type": "geoJSON",
 	"cluster": true,
 	"showCoverageOnHover": false,
@@ -526,7 +533,7 @@ var config = {
 			"iconUrl": "./img/sports_infrastructure.jpeg",  
 			"iconSize": [24, 28]
 	},
-	"visible": true,
+	"visible": false,
 	"popup": {
 			"fields": [
 					{"name": "NOM", "alias": "Name"},
@@ -565,6 +572,7 @@ var config = {
 
 {
 	"id": "sante",
+	"name": "Health centres (detailed survey)",
 	"type": "geoJSON",
 	"cluster": true,
 	"showCoverageOnHover": false,
@@ -583,7 +591,7 @@ var config = {
 			"iconUrl": "./img/health_facility.jpeg",  
 			"iconSize": [24, 28]
 	},
-	"visible": true,
+	"visible": false,
 	"popup": {
 			"fields": [
 					{"name": "Nom_centre", "alias": "Center Name"},
@@ -639,6 +647,7 @@ var config = {
 
 {
 	"id": "pharmacy",
+	"name": "Pharmacies",
 	"type": "geoJSON",
 	"cluster": true,
 	"showCoverageOnHover": false,
@@ -686,6 +695,7 @@ var config = {
 
 {
 	"id": "clinic",
+	"name": "Clinics (OSM)",
 	"type": "geoJSON",
 	"cluster": true,
 	"showCoverageOnHover": false,
@@ -733,6 +743,7 @@ var config = {
 
 {
 	"id": "arts_centre",
+	"name": "Arts centres",
 	"type": "geoJSON",
 	"cluster": true,
 	"showCoverageOnHover": false,
@@ -751,7 +762,7 @@ var config = {
 			"iconUrl": "./img/chefferie.jpeg",
 			"iconSize": [24, 28]
 	},
-	"visible": true,
+	"visible": false,
 	"popup": {
 			"fields": [
 					{"name": "name", "alias": "Arts Centre Name"},
@@ -780,6 +791,7 @@ var config = {
 
 {
 	"id": "attraction",
+	"name": "Tourist attractions",
 	"type": "geoJSON",
 	"cluster": true,
 	"showCoverageOnHover": false,
@@ -798,7 +810,7 @@ var config = {
 			"iconUrl": "./img/parks.jpeg",
 			"iconSize": [24, 28]
 	},
-	"visible": true,
+	"visible": false,
 	"popup": {
 			"fields": [
 					{"name": "name", "alias": "Attraction Name"},
@@ -827,6 +839,7 @@ var config = {
 
 {
 	"id": "autre_stade",
+	"name": "Pitches and other sports grounds",
 	"type": "geoJSON",
 	"cluster": true,
 	"showCoverageOnHover": false,
@@ -845,7 +858,7 @@ var config = {
 			"iconUrl": "./img/stade.jpeg",
 			"iconSize": [24, 28]
 	},
-	"visible": true,
+	"visible": false,
 	"popup": {
 			"fields": [
 					{"name": "name", "alias": "Stadium Name"},
@@ -874,6 +887,7 @@ var config = {
 
 {
 	"id": "bank_distincts",
+	"name": "Bank premises (areas)",
 	"type": "geoJSON",
 	"cluster": true,
 	"showCoverageOnHover": false,
@@ -892,7 +906,7 @@ var config = {
 			"iconUrl": "./img/banque.jpeg",
 			"iconSize": [24, 28]
 	},
-	"visible": true,
+	"visible": false,
 	"popup": {
 			"fields": [
 					{"name": "name", "alias": "Bank Name"},
@@ -921,6 +935,7 @@ var config = {
 
 {
 	"id": "banques",
+	"name": "Banks (points)",
 	"type": "geoJSON",
 	"cluster": true,
 	"showCoverageOnHover": false,
@@ -939,7 +954,7 @@ var config = {
 			"iconUrl": "./img/banque.jpeg",
 			"iconSize": [24, 28]
 	},
-	"visible": true,
+	"visible": false,
 	"popup": {
 			"fields": [
 					{"name": "name", "alias": "Bank Name"},
@@ -972,6 +987,7 @@ var config = {
 
 {
 	"id": "careffour_rond_points",
+	"name": "Junctions and roundabouts",
 	"type": "geoJSON",
 	"cluster": true,
 	"showCoverageOnHover": false,
@@ -990,7 +1006,7 @@ var config = {
 			"iconUrl": "./img/route.jpeg",
 			"iconSize": [26, 30]
 	},
-	"visible": true,
+	"visible": false,
 	"popup": {
 			"fields": [
 					{"name": "name", "alias": "Roundabout/Carrefour Name"}
@@ -1011,6 +1027,7 @@ var config = {
 
 {
 	"id": "cimetiaire",
+	"name": "Cemeteries",
 	"type": "geoJSON",
 	"cluster": true,
 	"showCoverageOnHover": false,
@@ -1028,7 +1045,7 @@ var config = {
 			"iconUrl": "./img/cimetiaire.jpeg",
 			"iconSize": [26, 30]
 	},
-	"visible": true,
+	"visible": false,
 	"popup": {
 			"fields": [
 					{"name": "name", "alias": "Cemetery Name"},
@@ -1051,6 +1068,7 @@ var config = {
 
 {
 	"id": "hotel",
+	"name": "Hotels",
 	"type": "geoJSON",
 	"cluster": true,
 	"showCoverageOnHover": false,
@@ -1068,7 +1086,7 @@ var config = {
 			"iconUrl": "./img/hotel.jpeg",
 			"iconSize": [30, 30]
 	},
-	"visible": true,
+	"visible": false,
 	"popup": {
 			"fields": [
 					{"name": "name", "alias": "Hotel Name"},
@@ -1091,6 +1109,7 @@ var config = {
 
 {
 	"id": "infra_religieuses",
+	"name": "Places of worship",
 	"type": "geoJSON",
 	"cluster": true,
 	"showCoverageOnHover": false,
@@ -1108,7 +1127,7 @@ var config = {
 			"iconUrl": "./img/eglise.jpeg",
 			"iconSize": [30, 30]
 	},
-	"visible": true,
+	"visible": false,
 	"popup": {
 			"fields": [
 					{"name": "name", "alias": "Name"},
@@ -1131,6 +1150,7 @@ var config = {
 
 {
 	"id": "mairies_douala",
+	"name": "Town halls",
 	"type": "geoJSON",
 	"cluster": true,
 	"showCoverageOnHover": false,
@@ -1148,7 +1168,7 @@ var config = {
 			"iconUrl": "./img/mairies.jpeg",
 			"iconSize": [30, 30]
 	},
-	"visible": true,
+	"visible": false,
 	"popup": {
 			"fields": [
 					{"name": "name", "alias": "Name"},
@@ -1171,6 +1191,7 @@ var config = {
 
 {
 	"id": "marches",
+	"name": "Markets",
 	"type": "geoJSON",
 	"cluster": true,
 	"showCoverageOnHover": false,
@@ -1188,7 +1209,7 @@ var config = {
 			"iconUrl": "./img/market.jpeg",
 			"iconSize": [30, 30]
 	},
-	"visible": true,
+	"visible": false,
 	"popup": {
 			"fields": [
 					{"name": "name", "alias": "Market Name"},
@@ -1211,6 +1232,7 @@ var config = {
 
 {
 	"id": "parks",
+	"name": "Parks",
 	"type": "geoJSON",
 	"cluster": true,
 	"showCoverageOnHover": false,
@@ -1228,7 +1250,7 @@ var config = {
 			"iconUrl": "./img/parks.jpeg",
 			"iconSize": [30, 30]
 	},
-	"visible": true,
+	"visible": false,
 	"popup": {
 			"fields": [
 					{"name": "name", "alias": "Park Name"},
@@ -1251,6 +1273,7 @@ var config = {
 
 {
 	"id": "point_interest",
+	"name": "Points of interest",
 	"type": "geoJSON",
 	"cluster": true,
 	"showCoverageOnHover": false,
@@ -1268,7 +1291,7 @@ var config = {
 			"iconUrl": "./img/route.jpeg",
 			"iconSize": [24, 24]
 	},
-	"visible": true,
+	"visible": false,
 	"popup": {
 			"fields": [
 					{"name": "name", "alias": "Point of Interest"}
@@ -1289,6 +1312,7 @@ var config = {
 
 {
 	"id": "sevice_police",
+	"name": "Police services",
 	"type": "geoJSON",
 	"cluster": true,
 	"showCoverageOnHover": false,
@@ -1306,7 +1330,7 @@ var config = {
 			"iconUrl": "./img/police.jpeg",
 			"iconSize": [24, 24]
 	},
-	"visible": true,
+	"visible": false,
 	"popup": {
 			"fields": [
 					{"name": "name", "alias": "Service Police"}
@@ -1327,6 +1351,7 @@ var config = {
 
 {
 	"id": "stades",
+	"name": "Stadiums",
 	"type": "geoJSON",
 	"cluster": true,
 	"showCoverageOnHover": false,
@@ -1344,7 +1369,7 @@ var config = {
 			"iconUrl": "./img/stade.jpeg",
 			"iconSize": [24, 24]
 	},
-	"visible": true,
+	"visible": false,
 	"popup": {
 			"fields": [
 					{"name": "name", "alias": "Stadium Name"}
@@ -1365,6 +1390,7 @@ var config = {
 
 {
 	"id": "station_services",
+	"name": "Petrol stations",
 	"type": "geoJSON",
 	"cluster": true,
 	"showCoverageOnHover": false,
@@ -1382,7 +1408,7 @@ var config = {
 			"iconUrl": "./img/station.jpeg",
 			"iconSize": [24, 24]
 	},
-	"visible": true,
+	"visible": false,
 	"popup": {
 			"fields": [
 					{"name": "name", "alias": "Service Name"}
@@ -1403,6 +1429,7 @@ var config = {
 
 {
 	"id": "supermarket",
+	"name": "Supermarkets",
 	"type": "geoJSON",
 	"cluster": true,
 	"showCoverageOnHover": false,
@@ -1420,7 +1447,7 @@ var config = {
 			"iconUrl": "./img/market.jpeg",
 			"iconSize": [24, 24]
 	},
-	"visible": true,
+	"visible": false,
 	"popup": {
 			"fields": [
 					{"name": "name", "alias": "Supermarket Name"}
@@ -1441,6 +1468,7 @@ var config = {
 
 {
 	"id": "universite_institut",
+	"name": "Universities and institutes",
 	"type": "geoJSON",
 	"cluster": true,
 	"showCoverageOnHover": false,
@@ -1458,7 +1486,7 @@ var config = {
 			"iconUrl": "./img/school.png",
 			"iconSize": [24, 24]
 	},
-	"visible": true,
+	"visible": false,
 	"popup": {
 			"fields": [
 					{"name": "name", "alias": "University/Institute Name"}

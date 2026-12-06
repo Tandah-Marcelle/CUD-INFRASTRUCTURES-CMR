@@ -10,7 +10,7 @@
     <meta name="theme-color" content="#000000">
     <meta name="description" content="">
     <meta name="author" content="">
-    <title>{myMapTitle}</title>
+    <title>Douala Infrastructure Map</title>
 
     <!-- required libraries -->
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.0/css/bootstrap.min.css"
@@ -64,346 +64,309 @@
 </head>
 
 <body>
-    <nav class="navbar navbar-expand-lg fixed-top">
-        <a class="navbar-brand" href="https://douala.cm/" style="color: rgb(8, 8, 161); font-size: 23px; display: flex; align-items: center;">
-            <div class="logo-circle">
-                <img src="./img/test.jpg" alt="Logo" style="width: 130%; height: 145%;">
-            </div>
-            <span style="margin-left: 5vw; font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif; font-size: 37px;">
-                COMMUNAUTÉ URBAINE DE DOUALA
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top app-navbar">
+        <a class="navbar-brand app-brand" href="./">
+            <span class="logo-circle"><img src="./img/test.jpg" alt="Douala Urban Community logo"></span>
+            <span class="brand-text">
+                <span class="brand-title">Douala Infrastructure Map</span>
+                <span class="brand-sub">Public infrastructure &amp; health access</span>
             </span>
         </a>
-    
+
         <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
                 aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
-    
+
         <div class="collapse navbar-collapse" id="navbarSupportedContent">
-            <ul class="navbar-nav ml-auto">
-                <li class="nav-item active">
+            <ul class="navbar-nav ml-auto align-items-lg-center">
+                <li class="nav-item">
                     <a class="nav-link" href="#" data-toggle="collapse" data-target=".navbar-collapse.in" id="about-btn">
-                        <i class="fa fa-question-circle white"></i>&nbsp;&nbsp;About 
+                        <i class="fa fa-info-circle"></i>About
                     </a>
                 </li>
                 <li class="nav-item dropdown">
                     <a class="nav-link dropdown-toggle" href="#" id="toolsDrop" role="button" data-toggle="dropdown"
                        aria-haspopup="true" aria-expanded="false">
-                        <i class="fa fa-wrench white"></i>&nbsp;&nbsp;Tools
+                        <i class="fa fa-wrench"></i>Tools
                     </a>
-                    <div class="dropdown-menu" aria-labelledby="toolsDrop">
+                    <div class="dropdown-menu dropdown-menu-right" aria-labelledby="toolsDrop">
                         <a href="#" class="dropdown-item" data-toggle="collapse" data-target=".navbar-collapse.in" id="full-extent-btn">
-                            <i class="fa fa-arrows-alt"></i>&nbsp;&nbsp;Zoom To Full Extent
+                            <i class="fa fa-arrows-alt"></i>Zoom to full extent
                         </a>
                         <a href="#" id="identify-btn" class="dropdown-item mapTools" data-tool="identify">
-                            <i class="fa fa-info-circle"></i>&nbsp;&nbsp;Identify Features
+                            <i class="fa fa-info-circle"></i>Identify features
                         </a>
                         <a href="#" id="queryWidget-btn" class="dropdown-item mapTools" data-tool="queryWidget">
-                            <i class="fa fa-question-circle"></i>&nbsp;&nbsp;Query Widget
+                            <i class="fa fa-search"></i>Query widget
                         </a>
                         <a href="#" id="filterWidget-btn" class="dropdown-item mapTools" data-tool="filterWidget">
-                            <i class="fa fa-filter"></i>&nbsp;&nbsp;Filter Widget
+                            <i class="fa fa-filter"></i>Filter features
                         </a>
                         <a href="#" id="coordinates-btn" class="dropdown-item mapTools" data-tool="coordinates">
-                            <i class="fa fa-dot-circle-o"></i>&nbsp;&nbsp;Get map coordinates
+                            <i class="fa fa-dot-circle-o"></i>Get map coordinates
                         </a>
                         <a href="#" id="share-btn" class="dropdown-item mapTools" data-tool="share">
-                            <i class="fa fa-share"></i>&nbsp;&nbsp;Share map
+                            <i class="fa fa-share-alt"></i>Share map
                         </a>
                     </div>
-
                 </li>
                 <li class="nav-item dropdown">
                     <a class="nav-link dropdown-toggle" href="#" id="basemapDropdown" role="button" data-toggle="dropdown"
                        aria-haspopup="true" aria-expanded="false">
-                        <i class="fa fa-globe white"></i>&nbsp;&nbsp;Basemaps
+                        <i class="fa fa-globe"></i>Basemaps
                     </a>
-                    <div class="dropdown-menu" aria-labelledby="navbarDropdown" id="ulBasemap">
+                    <div class="dropdown-menu dropdown-menu-right" aria-labelledby="basemapDropdown" id="ulBasemap">
                         <!-- Basemap options go here -->
                     </div>
                 </li>
-    
-
-                    <li class="nav-item dropdown">
-                        <a class="btn btn-primary dropdown-toggle" 
-                           href="#" id="complaintDropdown" role="button" 
-                           data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"
-                           style="color: white; background-color: rgb(8, 8, 161); border-radius: 4px; margin-left: 20px;">
-                            Type de plainte
+                <li class="nav-item dropdown ml-lg-3">
+                    <a class="btn btn-report dropdown-toggle" href="#" id="complaintDropdown" role="button"
+                       data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        <i class="fa fa-flag"></i>Report an issue
+                    </a>
+                    <div class="dropdown-menu dropdown-menu-right" aria-labelledby="complaintDropdown">
+                        <a class="dropdown-item" href="#" data-toggle="modal" data-target="#criminaliteModal">
+                            <i class="fa fa-shield"></i>Criminal act or violence
                         </a>
-                        <!-- Dropdown Menu -->
-                        <div class="dropdown-menu" aria-labelledby="complaintDropdown" 
-                             style="position: absolute; top: 100%; left: 0; z-index: 1000; min-width: 10rem;">
-                             <a class="dropdown-item" href="#" data-toggle="modal" data-target="#criminaliteModal">Acte de Criminalité</a>
-                             <a class="dropdown-item" href="#" data-toggle="modal" data-target="#plainteManionModal">Signalemet vehicule</a>
-                             <a class="dropdown-item" href="#" data-toggle="modal" data-target="#catastropheModal">Catastrophe Naturelle</a>
-                         
-                        </div>
-                    </li>
+                        <a class="dropdown-item" href="#" data-toggle="modal" data-target="#plainteManionModal">
+                            <i class="fa fa-car"></i>Vehicle obstruction
+                        </a>
+                        <a class="dropdown-item" href="#" data-toggle="modal" data-target="#catastropheModal">
+                            <i class="fa fa-bolt"></i>Natural disaster
+                        </a>
+                    </div>
+                </li>
             </ul>
         </div>
     </nav>
-    
-    <!-- Modal for Plainte Emplacement de Camion -->
-<div class="modal fade" id="plainteManionModal" tabindex="-1" role="dialog" aria-labelledby="camionModalLabel" aria-hidden="true">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="camionModalLabel">Emplacement de vehicule</h5>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
-            </div>
-            <div class="modal-body">
-                <form action="plainte-emplacement-camion.html">
-                    <div class="container">
-                        <div class="row align-items-center">
-                            <div class="col-md-2 d-flex justify-content-center align-items-center">
-                                <div style="width: 100px; height: 100px; border-radius: 50%; overflow: hidden; display: flex; align-items: center; justify-content: center;">
-                                    <img src="./img/logo communauter urbaines de douala.png" alt="Logo" style="width: 100%; height: auto;">
-                                </div>
-                            </div>
+
+    <!-- Report forms. Interface prototypes: nothing is sent anywhere (see custom.js). -->
+
+    <!-- Vehicle obstruction -->
+    <div class="modal fade report-modal" id="plainteManionModal" tabindex="-1" role="dialog" aria-labelledby="camionModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <span class="modal-icon"><i class="fa fa-car"></i></span>
+                    <div>
+                        <h5 class="modal-title" id="camionModalLabel">Report a vehicle obstruction</h5>
+                        <p class="modal-subtitle">Vehicles blocking roads or parked dangerously</p>
+                    </div>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                </div>
+                <form>
+                    <div class="modal-body">
+                        <div class="alert alert-warning prototype-notice" role="alert">
+                            <i class="fa fa-info-circle"></i>
+                            <span><strong>Prototype interface.</strong> This form is not connected to any server: nothing you type is sent or stored.</span>
                         </div>
-                        <hr>
-                
-                        <div class="row">
-                            <div class="col-md-6">
-                                <address>Douala-Cameroun</address>
-                                <p>divcom.cud@douala.cm</p>
-                            </div>
-                        </div>
-                        <hr>
-                
-                        <div class="formgroup">
-                            <label>Signalement d'un problème d'emplacement de vehicule <span style="color: red;">*</span></label>
+
+                        <div class="form-group">
+                            <label for="truckComplaintType">Type of problem <span class="req">*</span></label>
                             <select class="form-control" id="truckComplaintType" required>
-                                <option value="blocking">vehicule bloquant la voie publique</option>
-                                <option value="illegalParking">Stationnement illégal</option>
-                                <option value="dangerousPlacement">Placement dangereux</option>
-                                <option value="other">Autre</option>
+                                <option value="blocking">Vehicle blocking the public road</option>
+                                <option value="illegalParking">Illegal parking</option>
+                                <option value="dangerousPlacement">Dangerous placement</option>
+                                <option value="other">Other</option>
                             </select>
                         </div>
-                
-                        <div class="formgroup">
-                            <label>Veuillez décrire le problème rencontré <span style="color: red;">*</span></label>
-                            <textarea class="form-control" rows="5" placeholder="Donnez des détails sur supplémentaires" required></textarea>
-                        </div>
-                
-                        <div class="formgroup">
-                            <label>Quand l'incident s'est-il produit? <span style="color: red;">*</span></label>
-                            <input type="date" class="form-control" required>
-                        </div>
-                
-                        <div class="formgroup">
-                            <label>Où l'incident a-t-il eu lieu? <span style="color: red;">*</span></label>
-                            <input type="text" class="form-control" placeholder="Entrez l'emplacement" required>
-                        </div>
-                
-                        <div class="formgroup">
-                            <label>Pouvez-vous fournir des informations sur le camion? <span style="color: red;">*</span></label>
-                            <input type="text" class="form-control" placeholder="Plaque d'immatriculation, modèle, couleur, etc." required>
-                        </div>
-                
-                        <div class="formgroup">
-                            <label>Avez-vous une photo de l'incident? (Facultatif)</label>
-                            <input type="file" class="form-control-file">
-                        </div>
-                
-                        <br>
                         <div class="form-group">
-                            <button class="btn btn-primary btn-block">Soumettre le rapport</button>
-                            <br>
+                            <label for="truckDescription">What happened? <span class="req">*</span></label>
+                            <textarea class="form-control" id="truckDescription" rows="4" placeholder="Describe the problem and any danger it causes" required></textarea>
                         </div>
+                        <div class="form-row">
+                            <div class="form-group col-md-5">
+                                <label for="truckDate">Date <span class="req">*</span></label>
+                                <input type="date" class="form-control" id="truckDate" required>
+                            </div>
+                            <div class="form-group col-md-7">
+                                <label for="truckLocation">Location <span class="req">*</span></label>
+                                <input type="text" class="form-control" id="truckLocation" placeholder="Street, junction or landmark" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="truckInfo">Vehicle details <span class="req">*</span></label>
+                            <input type="text" class="form-control" id="truckInfo" placeholder="Plate number, model, colour" required>
+                        </div>
+                        <div class="form-group mb-0">
+                            <label for="truckPhoto">Photo <span class="optional">(optional)</span></label>
+                            <input type="file" class="form-control-file" id="truckPhoto" accept="image/*">
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-light" data-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Submit report</button>
                     </div>
                 </form>
             </div>
         </div>
     </div>
-</div>
 
-    
-<div class="modal fade" id="criminaliteModal" tabindex="-1" role="dialog" aria-labelledby="criminaliteModalLabel" aria-hidden="true">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="criminaliteModalLabel">Acte de Criminalité</h5>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
-            </div>
-            <div class="modal-body">
-                <form >
-                    <div class="container">
-                        <div class="row align-items-center">
-                            <div class="col-md-2 d-flex justify-content-center align-items-center">
-                                <div style="width: 100px; height: 100px; border-radius: 50%; overflow: hidden; display: flex; align-items: center; justify-content: center;">
-                                    <img src="./img/logo communauter urbaines de douala.png" alt="Logo" style="width: 100%; height: auto;">
+    <!-- Criminal act or violence -->
+    <div class="modal fade report-modal" id="criminaliteModal" tabindex="-1" role="dialog" aria-labelledby="criminaliteModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <span class="modal-icon"><i class="fa fa-shield"></i></span>
+                    <div>
+                        <h5 class="modal-title" id="criminaliteModalLabel">Report a criminal act or violence</h5>
+                        <p class="modal-subtitle">You can report for yourself or for someone else</p>
+                    </div>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                </div>
+                <form>
+                    <div class="modal-body">
+                        <div class="alert alert-warning prototype-notice" role="alert">
+                            <i class="fa fa-info-circle"></i>
+                            <span><strong>Prototype interface.</strong> This form is not connected to any server: nothing you type is sent or stored. In an emergency, contact the police or emergency services directly.</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="reportForSomeoneElse">Who are you reporting for? <span class="req">*</span></label>
+                            <select class="form-control" id="reportForSomeoneElse" onchange="toggleAdditionalFields()" required>
+                                <option value="self">Myself</option>
+                                <option value="other">Someone else</option>
+                            </select>
+                        </div>
+
+                        <div id="additionalFields" style="display: none;">
+                            <div class="form-row">
+                                <div class="form-group col-md-6">
+                                    <label for="relationship">Your relationship to the victim <span class="req">*</span></label>
+                                    <select class="form-control" id="relationship">
+                                        <option value="family">Family member</option>
+                                        <option value="friend">Friend</option>
+                                        <option value="colleague">Colleague</option>
+                                        <option value="bystander">Witness</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                                <div class="form-group col-md-6">
+                                    <label for="victimName">Victim <span class="req">*</span></label>
+                                    <input type="text" class="form-control" id="victimName" placeholder="Name or pseudonym">
                                 </div>
                             </div>
                         </div>
-                        <hr>
-                
-                        <div class="row">
-                            <div class="col-md-6">
-                                <address>Douala-Cameroun</address>
-                                <p>divcom.cud@douala.cm</p>
+
+                        <div class="form-group">
+                            <label for="incidentDescription">Briefly describe what happened <span class="req">*</span></label>
+                            <textarea class="form-control" id="incidentDescription" rows="4" placeholder="Give the key details of the incident" required></textarea>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group col-md-5">
+                                <label for="incidentDate">Date <span class="req">*</span></label>
+                                <input type="date" class="form-control" id="incidentDate" required>
+                            </div>
+                            <div class="form-group col-md-7">
+                                <label for="incidentLocation">Location <span class="req">*</span></label>
+                                <input type="text" class="form-control" id="incidentLocation" placeholder="Neighbourhood, street or landmark" required>
                             </div>
                         </div>
-                        <hr>
-                
-                        <div class="formgroup">
-                            <label>Signalez-vous cet incident pour vous-même ou au nom de quelqu'un d'autre? <span style="color: red;">*</span></label>
-                            <select class="form-control" id="reportForSomeoneElse" onchange="toggleAdditionalFields()" required>
-                                <option value="self">Pour moi-même</option>
-                                <option value="other">Au nom de quelqu'un d'autre</option>
+                        <div class="form-group">
+                            <label for="violenceType">Type of violence <span class="req">*</span></label>
+                            <select class="form-control" id="violenceType" required>
+                                <option value="physical">Physical violence</option>
+                                <option value="verbal">Verbal abuse</option>
+                                <option value="sexual">Sexual violence</option>
+                                <option value="domestic">Domestic violence</option>
+                                <option value="psychological">Psychological abuse</option>
+                                <option value="bullying">Harassment</option>
+                                <option value="other">Other</option>
                             </select>
                         </div>
-                
-                        <div id="additionalFields" style="display: none;">
-                            <div class="formgroup">
-                                <label>Quelle est votre relation avec la personne qui a subi la violence? <span style="color: red;">*</span></label>
-                                <select class="form-control" required>
-                                    <option value="family">Membre de la famille</option>
-                                    <option value="friend">Ami(e)</option>
-                                    <option value="colleague">Collègue</option>
-                                    <option value="bystander">Témoin</option>
-                                    <option value="other">Autre</option>
+                        <div class="form-row">
+                            <div class="form-group col-md-6 mb-0">
+                                <label for="weaponUsed">Was a weapon used? <span class="req">*</span></label>
+                                <select class="form-control" id="weaponUsed" required>
+                                    <option value="yes">Yes</option>
+                                    <option value="no">No</option>
+                                    <option value="unsure">Not sure</option>
                                 </select>
                             </div>
-                
-                            <div class="formgroup">
-                                <label>Qui était la victime de la violence? <span style="color: red;">*</span></label>
-                                <input type="text" class="form-control" placeholder="Entrez le nom de la victime (ou un pseudonyme)" required>
+                            <div class="form-group col-md-6 mb-0">
+                                <label for="reportedToAuthorities">Already reported to the authorities? <span class="req">*</span></label>
+                                <select class="form-control" id="reportedToAuthorities" required>
+                                    <option value="yes">Yes</option>
+                                    <option value="no">No</option>
+                                    <option value="unsure">Not sure</option>
+                                </select>
                             </div>
                         </div>
-                
-                        <div class="formgroup">
-                            <label>Pouvez-vous décrire brièvement l'incident de violence? <span style="color: red;">*</span></label>
-                            <textarea class="form-control" rows="5" placeholder="Fournissez des détails sur l'incident" required></textarea>
-                        </div>
-                
-                        <div class="formgroup">
-                            <label>Quand l'incident s'est-il produit? <span style="color: red;">*</span></label>
-                            <input type="date" class="form-control" required>
-                        </div>
-                
-                        <div class="formgroup">
-                            <label>Où l'incident a-t-il eu lieu? <span style="color: red;">*</span></label>
-                            <input type="text" class="form-control" placeholder="Entrez l'emplacement" required>
-                        </div>
-                
-                        <div class="formgroup">
-                            <label>Quel type de violence s'est produit? <span style="color: red;">*</span></label>
-                            <select class="form-control" required>
-                                <option value="physical">Violence physique</option>
-                                <option value="verbal">Abus verbal</option>
-                                <option value="sexual">Violence sexuelle</option>
-                                <option value="domestic">Violence domestique</option>
-                                <option value="psychological">Abus psychologique</option>
-                                <option value="bullying">Harcèlement</option>
-                                <option value="other">Autre</option>
-                            </select>
-                        </div>
-                
-                        <div class="formgroup">
-                            <label>Une arme a-t-elle été utilisée lors de l'incident? <span style="color: red;">*</span></label>
-                            <select class="form-control" required>
-                                <option value="yes">Oui</option>
-                                <option value="no">Non</option>
-                                <option value="unsure">Pas sûr</option>
-                            </select>
-                        </div>
-                
-                        <div class="formgroup">
-                            <label>Cet incident a-t-il été signalé aux autorités? <span style="color: red;">*</span></label>
-                            <select class="form-control" required>
-                                <option value="yes">Oui</option>
-                                <option value="no">Non</option>
-                                <option value="unsure">Pas sûr</option>
-                            </select>
-                        </div>
-                
-                        <br>
-                        <div class="form-group">
-                            <button class="btn btn-primary btn-block">Soumettre le rapport</button>
-                            <br>
-                            
-                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-light" data-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Submit report</button>
                     </div>
                 </form>
-                
             </div>
         </div>
     </div>
-</div>
 
-
-<div class="modal fade" id="catastropheModal" tabindex="-1" role="dialog" aria-labelledby="catastropheModalLabel" aria-hidden="true">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-              
-                <h5 class="modal-title" id="catastropheModalLabel">Signaler une Catastrophe Naturelle</h5>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
-            </div>
-
-            <div class="modal-body">
+    <!-- Natural disaster -->
+    <div class="modal fade report-modal" id="catastropheModal" tabindex="-1" role="dialog" aria-labelledby="catastropheModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <span class="modal-icon"><i class="fa fa-bolt"></i></span>
+                    <div>
+                        <h5 class="modal-title" id="catastropheModalLabel">Report a natural disaster</h5>
+                        <p class="modal-subtitle">Floods, fires, landslides and storms</p>
+                    </div>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                </div>
                 <form>
+                    <div class="modal-body">
+                        <div class="alert alert-warning prototype-notice" role="alert">
+                            <i class="fa fa-info-circle"></i>
+                            <span><strong>Prototype interface.</strong> This form is not connected to any server: nothing you type is sent or stored. In an emergency, contact the emergency services directly.</span>
+                        </div>
 
-                    <div class="form-group">
-                        <label for="description">Description de la catastrophe <span style="color: red;">*</span></label>
-                        <textarea class="form-control" id="description" rows="4" placeholder="Décrivez la catastrophe" required></textarea>
+                        <div class="form-row">
+                            <div class="form-group col-md-7">
+                                <label for="type">Type of disaster <span class="req">*</span></label>
+                                <select class="form-control" id="type" required>
+                                    <option value="flood">Flood</option>
+                                    <option value="fire">Fire</option>
+                                    <option value="landslide">Landslide</option>
+                                    <option value="storm">Storm</option>
+                                    <option value="earthquake">Earthquake</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group col-md-5">
+                                <label for="date">Date <span class="req">*</span></label>
+                                <input type="date" class="form-control" id="date" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="description">What happened? <span class="req">*</span></label>
+                            <textarea class="form-control" id="description" rows="3" placeholder="Describe the situation" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="location">Location <span class="req">*</span></label>
+                            <input type="text" class="form-control" id="location" placeholder="Neighbourhood, street or landmark" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Pin the exact spot <span class="optional">(click the map)</span></label>
+                            <div id="catastropheMap"></div>
+                            <small id="pinReadout" class="form-text text-muted">No location selected yet.</small>
+                            <input type="hidden" id="latitude" name="latitude">
+                            <input type="hidden" id="longitude" name="longitude">
+                        </div>
+                        <div class="form-group mb-0">
+                            <label for="additionalNotes">Additional notes <span class="optional">(optional)</span></label>
+                            <textarea class="form-control" id="additionalNotes" rows="2" placeholder="Anything else responders should know"></textarea>
+                        </div>
                     </div>
-
-                    <div class="form-group">
-                        <label for="date">Date de l'incident <span style="color: red;">*</span></label>
-                        <input type="date" class="form-control" id="date" required>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-light" data-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Submit report</button>
                     </div>
-
-                    <div class="form-group">
-                        <label for="type">Type de Catastrophe <span style="color: red;">*</span></label>
-                        <select class="form-control" id="type" required>
-                            <option value="flood">Inondation</option>
-                            <option value="earthquake">Séisme</option>
-                            <option value="landslide">Glissement de terrain</option>
-                            <option value="fire">Incendie</option>
-                            <option value="storm">Tempête</option>
-                            <option value="other">Autre</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="location">Emplacement de la Catastrophe <span style="color: red;">*</span></label>
-                        <input type="text" class="form-control" id="location" placeholder="Entrez l'emplacement" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label>Partagez l'emplacement sur la carte <span style="color: red;">*</span></label>
-                        <div id="catastropheMap" style="height: 300px;"></div>
-                        <input type="hidden" id="latitude" name="latitude">
-                        <input type="hidden" id="longitude" name="longitude">
-                    </div>
-
-                    <p class="text-muted">Cliquez sur la carte pour définir l'emplacement exact de la catastrophe.</p>
-
-                    <div class="form-group">
-                        <label for="additionalNotes">Notes supplémentaires</label>
-                        <textarea class="form-control" id="additionalNotes" rows="3" placeholder="Ajouter des détails supplémentaires"></textarea>
-                    </div>
-
-                    <button type="submit" class="btn btn-primary">Soumettre le rapport</button>
                 </form>
             </div>
         </div>
     </div>
-</div>
-
-
-
-
-
 
 <div id="container">
     <div id="sidebar" class="hidden-xs hidden-sm">
@@ -640,32 +603,25 @@
 <script src="config.js"></script>
 
 <script>
+    // Location picker in the natural-disaster form. Built once, on first open.
+    var pickerMap = null, pickerMarker = null;
     $('#catastropheModal').on('shown.bs.modal', function () {
-        var map = L.map('catastropheMap').setView([4.05, 9.7], 13); 
-
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-            attribution: '© OpenStreetMap contributors'
-        }).addTo(map);
-
-        var marker;
-
-        map.on('click', function (e) {
-            if (marker) {
-                map.removeLayer(marker);
-            }
-
-            marker = L.marker([e.latlng.lat, e.latlng.lng]).addTo(map);
-
-            document.getElementById('latitude').value = e.latlng.lat;
-            document.getElementById('longitude').value = e.latlng.lng;
-        });
-
-        setTimeout(function () {
-            map.invalidateSize();
-        }, 10);
+        if (!pickerMap) {
+            pickerMap = L.map('catastropheMap').setView([4.05, 9.7], 12);
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; OpenStreetMap contributors'
+            }).addTo(pickerMap);
+            pickerMap.on('click', function (e) {
+                if (pickerMarker) { pickerMap.removeLayer(pickerMarker); }
+                pickerMarker = L.marker(e.latlng).addTo(pickerMap);
+                document.getElementById('latitude').value = e.latlng.lat;
+                document.getElementById('longitude').value = e.latlng.lng;
+                document.getElementById('pinReadout').textContent =
+                    'Selected: ' + e.latlng.lat.toFixed(5) + ', ' + e.latlng.lng.toFixed(5);
+            });
+        }
+        setTimeout(function () { pickerMap.invalidateSize(); }, 10);
     });
 </script>
-</body>
-
 </body>
 </html>

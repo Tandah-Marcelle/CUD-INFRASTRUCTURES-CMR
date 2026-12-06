@@ -95,9 +95,9 @@ function addHealthAccessLayer(){
 			}
 		});
 
-		var legend = L.control({position: "bottomright"});
+		var legend = L.control({position: "bottomleft"});
 		legend.onAdd = function(){
-			var div = L.DomUtil.create("div", "info legend health-legend");
+			var div = L.DomUtil.create("div", "info health-legend");
 			div.innerHTML = "<strong>Distance to nearest<br>health facility</strong><br>";
 			Object.keys(bandColors).forEach(function(band){
 				div.innerHTML += "<i style='background:" + bandColors[band] + "'></i> " + band + "<br>";
@@ -106,7 +106,7 @@ function addHealthAccessLayer(){
 		};
 
 		bootleaf.healthAccessLayer = layer;
-		bootleaf.TOCcontrol.addOverlay(layer, "Distance to nearest health facility", "HEALTH ACCESS ANALYSIS");
+		bootleaf.TOCcontrol.addOverlay(layer, "Distance to nearest health facility", "Health access analysis");
 		layer.addTo(bootleaf.map);
 		layer.bringToBack();
 		legend.addTo(bootleaf.map);
@@ -117,22 +117,14 @@ function addHealthAccessLayer(){
 }
 
 // ---------------------------------------------------------------------------
-// The three "Type de plainte" forms are interface prototypes: there is no server
-// behind them. Say so, and stop the browser from submitting them, so nobody
-// believes a report (especially a violence report) has been received.
+// The three "Report an issue" forms are interface prototypes: there is no server
+// behind them. Each form says so (see index.html); here we also stop the browser
+// from submitting them, so nobody believes a report (especially a violence
+// report) has been received.
 // ---------------------------------------------------------------------------
 $(function(){
-	var notice =
-		'<div class="alert alert-warning" role="alert">' +
-		'<strong>Prototype interface.</strong> This form is not connected to any server: ' +
-		'nothing you type is sent or stored. In an emergency, contact the police or emergency services directly.' +
-		'</div>';
-
-	$("#plainteManionModal, #criminaliteModal, #catastropheModal").each(function(){
-		$(this).find(".modal-body").prepend(notice);
-		$(this).find("form").on("submit", function(e){
-			e.preventDefault();
-			$.growl.warning({title: "Prototype", message: "This demo does not send reports."});
-		});
+	$(".report-modal form").on("submit", function(e){
+		e.preventDefault();
+		$.growl.warning({title: "Prototype", message: "This demo does not send reports."});
 	});
 });
