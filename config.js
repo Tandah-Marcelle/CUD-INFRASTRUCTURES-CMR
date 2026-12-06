@@ -8,13 +8,13 @@ var config = {
 		// "center": [38.203,-99.799],
 		// "center": [4.05,9.7],
 		"center":[4.0358996,9.6594035],
-		"zoom": 4,
+		"zoom": 12,
 		"attributionControl": true,
 		"zoomControl": false
 	},
 	"about": {
-		"title": "Bootleaf application template",
-		"contents": "<p>This is an open-source version of the excellent <a href='https://github.com/bmcbride/bootleaf'>Bootleaf map </a>started by Bryan McBride.</p><p>It's designed for rapid web map development. See <a href='https://github.com/iag-geo/bootleaf'>https://github.com/iag-geo/bootleaf</a> for more information.</p><p>Chage this message in the config file</p>"
+		"title": "Carte des infrastructures de Douala",
+		"contents": "<p>Web map of public infrastructure in the Douala urban area (health, education, culture, sport, banking, transport, commerce) with a <strong>health-access layer</strong> showing how far people live from the nearest functional health facility.</p><p><strong>Sources:</strong> MINTP / INS GPS survey (2012), OpenStreetMap contributors (ODbL), WorldPop 2020 (CC BY 4.0).</p><p><strong>Limits:</strong> straight-line distances, 2012 facility data, modelled population. A screening tool, not a travel-time model.</p><p>Built on <a href='https://github.com/iag-geo/bootleaf'>BootLeaf</a> (Leaflet + Bootstrap). Details: <a href='https://github.com/Tandah-Marcelle/CUD-INFRASTRUCTURES-CMR'>project README</a>.</p>"
 	},
 	"controls": {
 		"zoom": {
@@ -49,10 +49,10 @@ var config = {
 			"places": [
 				{
 				"latlng": [
-					40.7916, -73.9924
+					4.0511, 9.7085
 				],
-				"zoom": 12,
-				"name": "Manhattan",
+				"zoom": 13,
+				"name": "Douala centre",
 				"id": "a148fa354ba3",
 				"editable": true,
 				"removable": true
@@ -407,7 +407,7 @@ var config = {
 			"color": "#FF0000"
 	},
 	"icon": {
-			"iconUrl": "./img/cultural_infrastructure.jpeg",  
+			"iconUrl": "./img/infrastructure.jpeg",  
 			"iconSize": [24, 28]
 	},
 	"visible": true,
