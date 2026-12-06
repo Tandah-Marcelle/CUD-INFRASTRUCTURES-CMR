@@ -4,7 +4,7 @@ A web map of public infrastructure in the Douala urban area (Cameroon), with a p
 
 ![Map overview](docs/screenshots/map-overview.png)
 
-Independent GIS project by Marcelle Tandah. It is not an official publication of the Communauté Urbaine de Douala (CUD), although the map uses the CUD name and logo.
+Independent GIS project by Marcelle Tandah. It is not an official publication of the Communauté Urbaine de Douala (CUD), although the header uses the CUD logo.
 
 ## The problem
 
@@ -17,7 +17,10 @@ Douala has about 3.8 million inhabitants (WorldPop estimate for the Wouri depart
 ## What this repository does
 
 1. **Web map.** 28 thematic layers in 14 categories (health, education, culture, sport, banking, transport, tourism, religion, commerce, administration, public spaces, security, funerary), clustered, searchable and filterable, with attribute popups. Built with Leaflet and Bootstrap on top of [BootLeaf](https://github.com/iag-geo/bootleaf).
+   Layers have English names and are grouped by theme; the heavy national layers are off by default so the map opens quickly.
 2. **Health-access analysis.** For every populated 100 m pixel in the Wouri department, the distance to the nearest functional health facility, summed by distance band and aggregated into 500 m cells. The result is a layer on the map and a reproducible script ([analysis/health_access.py](analysis/health_access.py)).
+
+![Layer panel](docs/screenshots/layers-panel.png)
 
 ![Health-access layer](docs/screenshots/health-access-layer.png)
 
@@ -78,11 +81,13 @@ It rewrites `data/health_access_grid.geojson`, `analysis/results.json` and `docs
 
 The output is a screening indicator to decide where to look more closely. It is not a basis for placing a facility without field verification.
 
-## The "Type de plainte" forms
+## The "Report an issue" forms
 
-The report forms in the navigation bar (criminality, vehicle placement, natural disaster) are an interface prototype. No server receives what is typed. Each form now says so and blocks submission, so no one believes a report was sent.
+The three report forms (criminal act or violence, vehicle obstruction, natural disaster) are an interface prototype. No server receives what is typed. Each form says so and blocks submission, so no one believes a report was sent. The disaster form includes a map where the user can pin the exact location.
 
-![Prototype notice](docs/screenshots/report-form-prototype-notice.png)
+![Report form](docs/screenshots/report-form.png)
+
+![Disaster form with location picker](docs/screenshots/report-form-disaster.png)
 
 ## Run the map locally
 
@@ -116,7 +121,8 @@ The page loads Leaflet, Bootstrap and the base maps from CDNs, so it needs an in
 ## History
 
 - **August 2024:** first version of the map, with the layers, configuration and report-form interface.
-- **December 2026:** health-access analysis and layer, scoped the map view to Douala, replaced the template About text, clarified the report forms, removed unused template files (`update.py` and a New York museums file), and wrote this README.
+- **December 2026 (update 1):** health-access analysis and layer, scoped the map view to Douala, replaced the template About text, clarified the report forms, removed unused template files (`update.py` and a New York museums file), and wrote this README.
+- **December 2026 (update 2):** redesigned the interface (new header, theme, layer panel, popups and report forms), translated all labels and layer names to English, made the layout work on phones, and fixed the disaster-form map failing to open a second time.
 
 ## Credits
 
