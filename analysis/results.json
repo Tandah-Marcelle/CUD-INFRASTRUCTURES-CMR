@@ -1,0 +1,77 @@
+{
+  "study_area": "Wouri department (Douala)",
+  "population_source": "WorldPop 2020, 100 m, building-constrained (maxar_v1)",
+  "facility_types": {
+    "Autre": 61,
+    "CS": 61,
+    "NC": 54,
+    "Clinique (OSM)": 16,
+    "Hopital": 13,
+    "Hopital de district": 11
+  },
+  "all_functional_facilities": {
+    "facilities": 216,
+    "population": 3843693,
+    "bands": [
+      {
+        "band": "0-500 m",
+        "population": 1820284,
+        "share": 0.4736
+      },
+      {
+        "band": "500 m-1 km",
+        "population": 1217297,
+        "share": 0.3167
+      },
+      {
+        "band": "1-2 km",
+        "population": 651848,
+        "share": 0.1696
+      },
+      {
+        "band": "> 2 km",
+        "population": 154264,
+        "share": 0.0401
+      }
+    ],
+    "share_over_1km": 0.2097,
+    "share_over_2km": 0.0401,
+    "people_over_1km": 806112,
+    "people_over_2km": 154264,
+    "pop_weighted_mean_distance_m": 732,
+    "people_per_facility": 17795
+  },
+  "known_type_only": {
+    "facilities": 101,
+    "population": 3843693,
+    "bands": [
+      {
+        "band": "0-500 m",
+        "population": 1167278,
+        "share": 0.3037
+      },
+      {
+        "band": "500 m-1 km",
+        "population": 1337804,
+        "share": 0.3481
+      },
+      {
+        "band": "1-2 km",
+        "population": 1043221,
+        "share": 0.2714
+      },
+      {
+        "band": "> 2 km",
+        "population": 295390,
+        "share": 0.0769
+      }
+    ],
+    "share_over_1km": 0.3483,
+    "share_over_2km": 0.0769,
+    "people_over_1km": 1338610,
+    "people_over_2km": 295390,
+    "pop_weighted_mean_distance_m": 967,
+    "people_per_facility": 38056
+  },
+  "grid_cells": 1315
+}
